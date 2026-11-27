@@ -1,1 +1,1025 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHO | 1. Sınıf Harbiyeli Kredi Hesaplama Sistemi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            kho: {
+              dark: '#142119',
+              olive: '#223629',
+              accent: '#c59b27',
+              gold: '#dfb43b',
+              slate: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f2;
+    }
+    /* Hide number input arrows for cleaner look */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    @keyframes pulse-alert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+    .animate-pulse-alert {
+      animation: pulse-alert 2s infinite ease-in-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col selection:bg-amber-200 selection:text-slate-900">
 
+  <!-- Global Notification Toast (Triggers especially when GPA < 2.00) -->
+  <div id="global-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg hidden">
+    <div id="toast-inner" class="rounded-2xl shadow-2xl border-2 px-5 py-4 flex items-start gap-3.5 transition-all">
+      <div id="toast-icon" class="mt-0.5 shrink-0"></div>
+      <div class="flex-1">
+        <h4 id="toast-title" class="font-extrabold text-sm sm:text-base tracking-tight"></h4>
+        <p id="toast-desc" class="text-xs sm:text-sm mt-0.5 opacity-95"></p>
+      </div>
+      <button onclick="hideToast()" class="p-1 rounded-lg hover:bg-black/10 transition-colors" aria-label="Kapat">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Military Header -->
+  <header class="bg-gradient-to-r from-[#111d15] via-[#1c3023] to-[#111d15] text-white border-b-2 border-[#c59b27] shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Emblem SVG -->
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#c59b27] to-[#8f6c12] p-0.5 shadow-md shrink-0">
+          <div class="w-full h-full bg-[#142119] rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#dfb43b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5.5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5.5L12 2z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7l1.45 2.94 3.25.47-2.35 2.29.55 3.24L12 14.41l-2.9 1.53.55-3.24-2.35-2.29 3.25-.47L12 7z" fill="currentColor" fill-opacity="0.25"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#dfb43b]">Kara Harp Okulu</span>
+            <span class="hidden sm:inline-block text-white/30">•</span>
+            <span class="hidden sm:inline-block text-xs font-medium text-emerald-200/80">1. Sınıf Akademik Sistem</span>
+          </div>
+          <h1 class="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight text-white leading-tight">
+            Harbiyeli Kredi Hesaplama Sistemi
+          </h1>
+        </div>
+      </div>
+
+      <!-- Active Cadet Info Badge (Visible after login) -->
+      <div id="header-cadet-info" class="hidden items-center gap-2 sm:gap-3">
+        <div class="text-right hidden md:block">
+          <div id="header-cadet-name" class="text-sm font-bold text-white leading-tight"></div>
+          <div id="header-cadet-status" class="text-xs text-[#dfb43b] font-semibold"></div>
+        </div>
+        <button onclick="logoutCadet()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#dfb43b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+          <span>Bilgi Değiştir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: LOGIN / ONBOARDING VIEW -->
+  <main id="login-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <!-- Top Decorative Banner -->
+      <div class="bg-gradient-to-r from-[#18291f] to-[#263f30] px-6 py-7 sm:px-8 text-white relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-[#c59b27]/15 blur-xl"></div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c59b27]/20 border border-[#c59b27]/40 text-[#dfb43b] text-xs font-bold tracking-wide mb-3">
+          1. SINIF HARBİYELİ GİRİŞİ
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hoş Geldiniz, Harbiyeli</h2>
+        <p class="text-emerald-100/80 text-sm mt-1.5">
+          Dönem sonu kredi ortalamanızı, ders geçme durumunuzu ve bütünleme hedeflerinizi hesaplamak için kimlik bilgilerinizi giriniz.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" class="p-6 sm:p-8 space-y-5" onsubmit="handleLogin(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cadet-first-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Adınız <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="cadet-first-name"
+              placeholder="Örn: Ahmet"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#223629] focus:ring-2 focus:ring-[#223629]/20 outline-none font-semibold text-slate-900 transition-all"
+            />
+          </div>
+          <div>
+            <label for="cadet-last-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Soyadınız <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="cadet-last-name"
+              placeholder="Örn: Yılmaz"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#223629] focus:ring-2 focus:ring-[#223629]/20 outline-none font-semibold text-slate-900 transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Statü Seçimi: Türk / MAP -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Harbiyeli Statüsü Seçiniz <span class="text-red-500">*</span>
+          </label>
+          <div class="space-y-3">
+            <!-- Option 1: Türk -->
+            <label class="flex items-center p-4 rounded-2xl border-2 border-slate-200 hover:border-[#223629]/50 cursor-pointer transition-all has-[:checked]:border-[#223629] has-[:checked]:bg-emerald-50/50">
+              <input type="radio" name="cadet-status" value="TURK" class="w-4 h-4 text-[#223629] focus:ring-[#223629]" checked />
+              <div class="ml-3.5 flex-1">
+                <div class="font-bold text-slate-900 text-sm sm:text-base">Türk Harbiyeli</div>
+                <div class="text-xs text-slate-500">Standart vize (%40) ve final (%60) değerlendirme sistemi</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">T.C.</span>
+            </label>
+
+            <!-- Option 2: MAP -->
+            <label class="flex items-start sm:items-center p-4 rounded-2xl border-2 border-slate-200 hover:border-[#c59b27]/70 cursor-pointer transition-all has-[:checked]:border-[#c59b27] has-[:checked]:bg-amber-50/50">
+              <input type="radio" name="cadet-status" value="MAP" class="w-4 h-4 mt-1 sm:mt-0 text-amber-600 focus:ring-amber-500" />
+              <div class="ml-3.5 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">MAP (Misafir Askeri Personel)</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300/80">
+                    (KKTC'liler artık MAP değil 😄)
+                  </span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">Yabancı Dil hariç tüm derslerde final notuna doğrudan eklenen MAP Ödevi puanı aktif olur.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+          Lütfen adınızı ve soyadınızı eksiksiz giriniz.
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#1c3023] to-[#294433] hover:from-[#142319] hover:to-[#203628] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/20 border border-[#c59b27]/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Sisteme Giriş Yap</span>
+          <svg class="w-5 h-5 text-[#dfb43b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: MAIN CALCULATOR WORKSPACE -->
+  <main id="app-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    
+    <!-- Mobile Cadet Banner -->
+    <div class="md:hidden mb-5 p-3.5 rounded-2xl bg-[#1c3023] text-white flex items-center justify-between border border-[#c59b27]/40">
+      <div>
+        <div id="mobile-cadet-name" class="font-bold text-sm"></div>
+        <div id="mobile-cadet-status" class="text-xs text-[#dfb43b] font-semibold"></div>
+      </div>
+      <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold">1. Sınıf</span>
+    </div>
+
+    <!-- Step 1: Bölüm Seçimi (EA1, EA2, SAY1, SAY2) -->
+    <section class="mb-6 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#223629]">Adım 1 • Program Seçimi</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Okuduğunuz Bölümü Seçiniz</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+          Şu an <strong>EA1</strong> müfredatı aktiftir
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="department-buttons">
+        <button type="button" onclick="selectDepartment('EA1')" data-dept="EA1"
+          class="dept-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-black">EA1</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">AKTİF</span>
+          </div>
+          <p class="text-xs mt-1 opacity-80 font-medium">Eşit Ağırlık - 1 (8 Ders)</p>
+        </button>
+
+        <button type="button" onclick="selectDepartment('EA2')" data-dept="EA2"
+          class="dept-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-black">EA2</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-600">YAKINDA</span>
+          </div>
+          <p class="text-xs mt-1 opacity-75 font-medium">Eşit Ağırlık - 2</p>
+        </button>
+
+        <button type="button" onclick="selectDepartment('SAY1')" data-dept="SAY1"
+          class="dept-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-black">SAY1</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-600">YAKINDA</span>
+          </div>
+          <p class="text-xs mt-1 opacity-75 font-medium">Sayısal - 1</p>
+        </button>
+
+        <button type="button" onclick="selectDepartment('SAY2')" data-dept="SAY2"
+          class="dept-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-black">SAY2</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-600">YAKINDA</span>
+          </div>
+          <p class="text-xs mt-1 opacity-75 font-medium">Sayısal - 2</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Placeholder for Pending Departments (EA2, SAY1, SAY2) -->
+    <section id="pending-dept-panel" class="hidden bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200 shadow-sm">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 id="pending-dept-title" class="text-xl font-extrabold text-slate-900">Bölüm Ders Programı Hazırlanıyor</h3>
+      <p class="text-slate-600 text-sm max-w-md mx-auto mt-2">
+        Bu bölümün 1. sınıf ders listesi ve kredi ağırlıkları sisteme henüz tanımlanmamıştır. Şimdilik <strong>EA1</strong> bölümünü seçerek tüm hesaplamaları test edebilirsiniz.
+      </p>
+      <button type="button" onclick="selectDepartment('EA1')" class="mt-6 px-5 py-2.5 rounded-xl bg-[#223629] hover:bg-[#17261c] text-white text-sm font-bold transition-colors cursor-pointer">
+        EA1 Bölümüne Dön
+      </button>
+    </section>
+
+    <!-- Active Workspace Grid (Left: Courses | Right: Live Credit Summary) -->
+    <div id="active-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- LEFT COLUMN (8 cols on lg): Course Cards -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-4 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#223629]">Adım 2 • Sınav Notları</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">EA1 Bölümü Sabit Ders Listesi (Toplam 20 Kredi)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="fillSampleGrades()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+              Örnek Not Doldur
+            </button>
+            <button type="button" onclick="resetAllGrades()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors cursor-pointer">
+              Notları Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- MAP Info Callout (Visible only when MAP is selected) -->
+        <div id="map-info-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300/80 text-amber-950 flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-amber-200/70 text-amber-900 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="text-xs sm:text-sm">
+            <p class="font-bold">MAP (Misafir Askeri Personel) Değerlendirme Modu Aktif</p>
+            <p class="text-amber-900/85 mt-0.5">
+              <strong>Yabancı Dil</strong> dersi hariç diğer tüm derslerde Final sınavının yanındaki <strong>MAP Ödevi</strong> kutucuğuna girdiğiniz puan doğrudan Final sınav notunuza eklenir (Maks. 100 puan üzerinden %60 ağırlıkla hesaplanır).
+            </p>
+          </div>
+        </div>
+
+        <!-- Course List Container -->
+        <div id="courses-container" class="space-y-4">
+          <!-- Dynamically rendered by JS -->
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols on lg): Sticky GPA & Recommendations Panel -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+        
+        <!-- Main GPA Card -->
+        <div id="gpa-summary-card" class="rounded-3xl p-6 shadow-lg border-2 transition-all duration-300 bg-white border-slate-200 text-slate-900">
+          <div class="flex items-center justify-between border-b border-current/10 pb-3.5 mb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Dönem Sonu Durumu</span>
+              <h3 class="text-lg font-black leading-tight">Genel Kredi (GNO)</h3>
+            </div>
+            <span id="summary-dept-badge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-black/10">EA1 • 20 Kredi</span>
+          </div>
+
+          <!-- Big GPA Score Display -->
+          <div class="text-center py-4">
+            <div class="inline-flex items-baseline justify-center gap-1">
+              <span id="gpa-value" class="text-5xl sm:text-6xl font-black tracking-tight tabular-nums">0.00</span>
+              <span class="text-lg font-bold opacity-65">/ 4.00</span>
+            </div>
+            <div id="gpa-100-avg" class="text-xs font-bold opacity-75 mt-1">100'lük Ağırlıklı Ortalama: 0.00</div>
+            
+            <!-- Status Label Pill -->
+            <div class="mt-4">
+              <span id="gpa-status-label" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wide bg-black/10">
+                Not Girişi Bekleniyor
+              </span>
+            </div>
+          </div>
+
+          <!-- Under 2.00 "BÜTE KALDINIZ" Critical Alert Box -->
+          <div id="but-warning-box" class="hidden mt-3 p-4 rounded-2xl bg-black/25 border border-white/30 text-white text-center animate-pulse-alert">
+            <div class="flex items-center justify-center gap-2 font-black text-base tracking-wide">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <span>BÜTE KALDINIZ!</span>
+            </div>
+            <p class="text-xs mt-1 font-medium text-white/90">
+              Genel krediniz 2.00'ın altında kaldığı için bütünleme sınavlarına girmeniz gerekmektedir.
+            </p>
+          </div>
+
+          <!-- Color Scale Legend -->
+          <div class="mt-5 pt-4 border-t border-current/15">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-75 mb-2">Kredi Renk Skalası</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span> 4.00+ : Yeşil</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-500 shrink-0"></span> 3.50-3.99 : Açık Yeşil</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span> 3.00-3.49 : Sarı</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span> 2.50-2.99 : Turuncu</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span> 2.00-2.49 : Açık Kırmızı</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-800 shrink-0"></span> &lt; 2.00 : Koyu Kırmızı</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Recommendations Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-xl bg-[#223629] text-[#dfb43b] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 leading-tight">Krediyi Yükseltmek İçin</h4>
+              <p class="text-xs text-slate-500">Öncelikli çalışılması gereken dersler</p>
+            </div>
+          </div>
+
+          <div id="recommendations-list" class="space-y-2.5 mt-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs text-slate-500 text-center">
+              Ders notlarınızı girdikçe kredinize en çok etki edecek öncelikli dersler burada analiz edilecektir.
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-5 text-center text-xs text-slate-500 border-t border-slate-200/80 bg-white/60">
+    <p>Kara Harp Okulu • 1. Sınıf Harbiyeli Akademik Kredi ve Bütünleme Hesaplama Aracı</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // CURRICULUM & APPLICATION STATE
+    // ==========================================
+    const CURRICULUM = {
+      EA1: [
+        { id: 'mat1', name: 'Matematik-1', credit: 4, isForeignLang: false },
+        { id: 'ydil', name: 'Yabancı Dil', credit: 4, isForeignLang: true },
+        { id: 'tdil1', name: 'Türk Dili 1', credit: 2, isForeignLang: false },
+        { id: 'yonetim', name: 'Yönetim ve Organizasyon', credit: 2, isForeignLang: false },
+        { id: 'tarih', name: 'Tarih', credit: 2, isForeignLang: false },
+        { id: 'savas', name: 'Savaş ve Ordu', credit: 2, isForeignLang: false },
+        { id: 'psikoloji', name: 'Psikolojiye Giriş', credit: 2, isForeignLang: false },
+        { id: 'bilgisayar', name: 'Bilgisayar', credit: 2, isForeignLang: false }
+      ],
+      EA2: [],
+      SAY1: [],
+      SAY2: []
+    };
+
+    const state = {
+      cadet: {
+        firstName: '',
+        lastName: '',
+        status: 'TURK' // 'TURK' or 'MAP'
+      },
+      selectedDept: 'EA1',
+      grades: {}, // { courseId: { vize: '', final: '', mapOdevi: '' } }
+      lastToastUnderTwo: false
+    };
+
+    // Initialize empty grades for EA1
+    function initGrades() {
+      CURRICULUM.EA1.forEach(course => {
+        if (!state.grades[course.id]) {
+          state.grades[course.id] = { vize: '', final: '', mapOdevi: '' };
+        }
+      });
+    }
+    initGrades();
+
+    // ==========================================
+    // LOGIN & NAVIGATION HANDLERS
+    // ==========================================
+    function handleLogin(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('cadet-first-name').value.trim();
+      const lastName = document.getElementById('cadet-last-name').value.trim();
+      const statusEl = document.querySelector('input[name="cadet-status"]:checked');
+      const errorBox = document.getElementById('login-error');
+
+      if (!firstName || !lastName || !statusEl) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      state.cadet.firstName = firstName;
+      state.cadet.lastName = lastName;
+      state.cadet.status = statusEl.value;
+
+      // Update Header & Mobile Cadet Info
+      const fullName = `${firstName} ${lastName}`;
+      const statusText = state.cadet.status === 'MAP'
+        ? 'MAP (Misafir Askeri Personel)'
+        : 'Türk Harbiyeli';
+
+      document.getElementById('header-cadet-name').textContent = fullName;
+      document.getElementById('header-cadet-status').textContent = statusText;
+      document.getElementById('mobile-cadet-name').textContent = fullName;
+      document.getElementById('mobile-cadet-status').textContent = statusText;
+
+      document.getElementById('header-cadet-info').classList.remove('hidden');
+      document.getElementById('header-cadet-info').classList.add('flex');
+
+      // Switch screens
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      // Show or hide MAP banner
+      const mapBanner = document.getElementById('map-info-banner');
+      if (state.cadet.status === 'MAP') {
+        mapBanner.classList.remove('hidden');
+      } else {
+        mapBanner.classList.add('hidden');
+      }
+
+      selectDepartment(state.selectedDept);
+      renderCourses();
+      recalculateAll(false);
+    }
+
+    function logoutCadet() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('header-cadet-info').classList.add('hidden');
+      document.getElementById('header-cadet-info').classList.remove('flex');
+      document.getElementById('login-screen').classList.remove('hidden');
+      hideToast();
+    }
+
+    function selectDepartment(dept) {
+      state.selectedDept = dept;
+
+      // Update department buttons styling
+      document.querySelectorAll('.dept-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-dept') === dept;
+        if (isSelected) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-600', 'hover:border-slate-300');
+          btn.classList.add('border-[#223629]', 'bg-[#223629]', 'text-white', 'shadow-md');
+        } else {
+          btn.classList.remove('border-[#223629]', 'bg-[#223629]', 'text-white', 'shadow-md');
+          btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700', 'hover:border-slate-300');
+        }
+      });
+
+      const activeWorkspace = document.getElementById('active-workspace');
+      const pendingPanel = document.getElementById('pending-dept-panel');
+
+      if (dept === 'EA1') {
+        activeWorkspace.classList.remove('hidden');
+        pendingPanel.classList.add('hidden');
+      } else {
+        activeWorkspace.classList.add('hidden');
+        pendingPanel.classList.remove('hidden');
+        document.getElementById('pending-dept-title').textContent = `${dept} Bölümü Ders Programı Hazırlanıyor`;
+      }
+    }
+
+    // ==========================================
+    // RENDER COURSES
+    // ==========================================
+    function renderCourses() {
+      const container = document.getElementById('courses-container');
+      const isMap = state.cadet.status === 'MAP';
+      container.innerHTML = '';
+
+      CURRICULUM.EA1.forEach((course, index) => {
+        const g = state.grades[course.id];
+        const showMapInput = isMap && !course.isForeignLang;
+
+        const card = document.createElement('div');
+        card.id = `card-${course.id}`;
+        card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 transition-all hover:border-slate-300';
+
+        card.innerHTML = `
+          <!-- Course Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[#223629]/10 text-[#223629] font-extrabold text-xs flex items-center justify-center">
+                ${index + 1}
+              </span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">${course.name}</h3>
+                ${course.isForeignLang && isMap ? '<span class="text-[11px] font-semibold text-slate-400">MAP Ödevi bu derste uygulanmaz</span>' : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 text-xs font-extrabold tracking-wide select-none">
+                🔒 ${course.credit} Kredi
+              </span>
+            </div>
+          </div>
+
+          <!-- Inputs Grid -->
+          <div class="grid grid-cols-1 ${showMapInput ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3.5 mt-4">
+            <!-- Vize -->
+            <div>
+              <label for="vize-${course.id}" class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+                <span>Vize Notu</span>
+                <span class="text-[11px] font-extrabold text-[#223629] bg-emerald-50 px-2 py-0.5 rounded-md">%40 Etki</span>
+              </label>
+              <input
+                type="number"
+                id="vize-${course.id}"
+                min="0"
+                max="100"
+                step="0.5"
+                value="${g.vize}"
+                placeholder="0 - 100"
+                oninput="handleGradeInput('${course.id}', 'vize', this)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#223629] focus:ring-2 focus:ring-[#223629]/20 outline-none font-bold text-slate-900 text-sm transition-all"
+              />
+            </div>
+
+            <!-- Final -->
+            <div>
+              <label for="final-${course.id}" class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+                <span>Final Notu</span>
+                <span class="text-[11px] font-extrabold text-[#223629] bg-emerald-50 px-2 py-0.5 rounded-md">%60 Etki</span>
+              </label>
+              <input
+                type="number"
+                id="final-${course.id}"
+                min="0"
+                max="100"
+                step="0.5"
+                value="${g.final}"
+                placeholder="0 - 100"
+                oninput="handleGradeInput('${course.id}', 'final', this)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#223629] focus:ring-2 focus:ring-[#223629]/20 outline-none font-bold text-slate-900 text-sm transition-all"
+              />
+            </div>
+
+            <!-- MAP Ödevi (Conditional) -->
+            ${showMapInput ? `
+            <div>
+              <label for="map-${course.id}" class="flex items-center justify-between text-xs font-bold text-amber-800 mb-1.5">
+                <span>MAP Ödevi</span>
+                <span class="text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md">+Final'e Eklenir</span>
+              </label>
+              <input
+                type="number"
+                id="map-${course.id}"
+                min="0"
+                max="100"
+                step="0.5"
+                value="${g.mapOdevi}"
+                placeholder="0 - 100"
+                oninput="handleGradeInput('${course.id}', 'mapOdevi', this)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50/60 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-bold text-slate-900 text-sm transition-all"
+              />
+            </div>
+            ` : ''}
+          </div>
+
+          <!-- Dynamic Result & Büt Section Underneath Course -->
+          <div id="result-${course.id}" class="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-slate-400 font-medium">
+              Vize ve final notlarını girdiğinizde ders ortalaması, geçme durumu ve büt hesabı görünür.
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // INPUT VALIDATION & CALCULATION LOGIC
+    // ==========================================
+    function handleGradeInput(courseId, field, inputEl) {
+      let val = inputEl.value;
+      if (val !== '') {
+        let num = parseFloat(val);
+        if (num < 0) {
+          num = 0;
+          inputEl.value = 0;
+        } else if (num > 100) {
+          num = 100;
+          inputEl.value = 100;
+        }
+        state.grades[courseId][field] = num;
+      } else {
+        state.grades[courseId][field] = '';
+      }
+      recalculateAll(true);
+    }
+
+    function calculateCourseStats(course) {
+      const g = state.grades[course.id];
+      const hasVize = g.vize !== '' && !isNaN(parseFloat(g.vize));
+      const hasFinal = g.final !== '' && !isNaN(parseFloat(g.final));
+      const isMapCourse = state.cadet.status === 'MAP' && !course.isForeignLang;
+      const mapBonus = isMapCourse && g.mapOdevi !== '' && !isNaN(parseFloat(g.mapOdevi))
+        ? parseFloat(g.mapOdevi)
+        : 0;
+
+      const vize = hasVize ? parseFloat(g.vize) : 0;
+      const rawFinal = hasFinal ? parseFloat(g.final) : 0;
+      const effectiveFinal = Math.min(100, rawFinal + mapBonus);
+
+      // Weighted average on 100-point scale
+      const average100 = (vize * 0.40) + (effectiveFinal * 0.60);
+      // Convert 100-point scale proportionally to 4.00 GPA scale (100 -> 4.00, 50 -> 2.00)
+      const grade4 = (average100 / 100) * 4;
+
+      // Bütünleme (Büt) requirements based on current Vize (and MAP bonus if applicable)
+      // Target = vize * 0.40 + (butExam + mapBonus) * 0.60
+      // => butExam = ((Target - vize * 0.40) / 0.60) - mapBonus
+      let reqFor50 = null;
+      let reqFor60 = null;
+      if (hasVize) {
+        reqFor50 = Math.max(0, Math.ceil((((50 - vize * 0.40) / 0.60) - mapBonus) * 10) / 10);
+        reqFor60 = Math.max(0, Math.ceil((((60 - vize * 0.40) / 0.60) - mapBonus) * 10) / 10);
+      }
+
+      return {
+        hasVize,
+        hasFinal,
+        isComplete: hasVize && hasFinal,
+        vize,
+        rawFinal,
+        mapBonus,
+        effectiveFinal,
+        average100,
+        grade4,
+        reqFor50,
+        reqFor60
+      };
+    }
+
+    function recalculateAll(triggerNotification) {
+      let totalWeightedPoints4 = 0;
+      let totalWeightedPoints100 = 0;
+      let totalCredits = 0;
+      let anyGradeEntered = false;
+      const courseAnalyses = [];
+
+      CURRICULUM.EA1.forEach(course => {
+        const stats = calculateCourseStats(course);
+        const resultEl = document.getElementById(`result-${course.id}`);
+        totalCredits += course.credit;
+
+        if (stats.hasVize || stats.hasFinal) {
+          anyGradeEntered = true;
+        }
+
+        totalWeightedPoints4 += stats.grade4 * course.credit;
+        totalWeightedPoints100 += stats.average100 * course.credit;
+
+        courseAnalyses.push({
+          ...course,
+          ...stats
+        });
+
+        // Render per-course footer status & Büt details
+        if (!stats.hasVize && !stats.hasFinal) {
+          resultEl.innerHTML = `
+            <div class="text-xs text-slate-400 font-medium">
+              Vize ve final notlarını girdiğinizde ders ortalaması, geçme durumu ve büt hesabı görünür.
+            </div>
+          `;
+        } else {
+          // Determine pass/conditional/fail badge
+          // Rule: > 60 (or >= 60) GEÇTİ, > 50 and < 60 ŞARTLI GEÇTİ, <= 50 KALDI!
+          let statusBadgeHTML = '';
+          let statusType = 'pending';
+
+          if (stats.isComplete) {
+            if (stats.average100 >= 60) {
+              statusType = 'pass';
+              statusBadgeHTML = `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black tracking-wide">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  DERSTEN GEÇTİ
+                </span>
+              `;
+            } else if (stats.average100 > 50 && stats.average100 < 60) {
+              statusType = 'conditional';
+              statusBadgeHTML = `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black tracking-wide">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01"/></svg>
+                  ŞARTLI GEÇTİ
+                </span>
+              `;
+            } else {
+              statusType = 'fail';
+              statusBadgeHTML = `
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30 text-xs sm:text-sm font-black tracking-wider animate-pulse">
+                  ⚠️ KALDI!
+                </span>
+              `;
+            }
+          } else {
+            statusBadgeHTML = `
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">
+                Final Bekleniyor
+              </span>
+            `;
+          }
+
+          // Effective Final Note for MAP
+          const mapAppliedNote = (stats.mapBonus > 0)
+            ? `<span class="text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">Final+MAP: ${stats.effectiveFinal.toFixed(1)}</span>`
+            : '';
+
+          // Bütünleme (Büt) Calculation Text
+          let butHTML = '';
+          if (stats.hasVize) {
+            const text50 = stats.reqFor50 <= 100
+              ? `<strong>${stats.reqFor50}</strong>`
+              : `<span class="text-red-600 font-bold">Mümkün değil (>100)</span>`;
+            const text60 = stats.reqFor60 <= 100
+              ? `<strong>${stats.reqFor60}</strong>`
+              : `<span class="text-red-600 font-bold">Mümkün değil (>100)</span>`;
+
+            if (!stats.isComplete || statusType !== 'pass') {
+              butHTML = `
+                <div class="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 text-slate-700">
+                  <span class="font-extrabold text-slate-900">Büt Hedefi:</span>
+                  Şartlı (50) için ${text50} • Geçmek (60) için ${text60}
+                </div>
+              `;
+            } else {
+              butHTML = `
+                <div class="w-full sm:w-auto text-xs bg-emerald-50/60 border border-emerald-200/70 rounded-xl px-3 py-1.5 text-emerald-800 font-medium">
+                  Büte gerek yok (Ort: ${stats.average100.toFixed(2)})
+                </div>
+              `;
+            }
+          }
+
+          resultEl.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
+                Ort: <span class="text-slate-900 font-black text-sm">${stats.average100.toFixed(2)}</span>
+                <span class="text-slate-400 mx-1">|</span>
+                4'lük: <span class="text-[#223629] font-black">${stats.grade4.toFixed(2)}</span>
+              </div>
+              ${mapAppliedNote}
+              ${statusBadgeHTML}
+            </div>
+            ${butHTML}
+          `;
+        }
+      });
+
+      // Compute Overall GPA
+      const overallGPA = totalCredits > 0 ? (totalWeightedPoints4 / totalCredits) : 0;
+      const overall100 = totalCredits > 0 ? (totalWeightedPoints100 / totalCredits) : 0;
+
+      updateSummaryCard(overallGPA, overall100, anyGradeEntered, triggerNotification);
+      updateRecommendations(courseAnalyses, anyGradeEntered);
+    }
+
+    // ==========================================
+    // RIGHT PANEL COLOR & ALERT SYSTEM
+    // ==========================================
+    function updateSummaryCard(gpa, avg100, anyGradeEntered, triggerNotification) {
+      const card = document.getElementById('gpa-summary-card');
+      const gpaValEl = document.getElementById('gpa-value');
+      const gpa100El = document.getElementById('gpa-100-avg');
+      const labelEl = document.getElementById('gpa-status-label');
+      const butWarningBox = document.getElementById('but-warning-box');
+
+      gpaValEl.textContent = gpa.toFixed(2);
+      gpa100El.textContent = `100'lük Ağırlıklı Ortalama: ${avg100.toFixed(2)}`;
+
+      // Reset classes
+      card.className = 'rounded-3xl p-6 shadow-lg border-2 transition-all duration-300';
+      butWarningBox.classList.add('hidden');
+
+      if (!anyGradeEntered) {
+        card.classList.add('bg-white', 'border-slate-200', 'text-slate-900');
+        labelEl.textContent = 'Not Girişi Bekleniyor';
+        state.lastToastUnderTwo = false;
+        return;
+      }
+
+      // Color thresholds specified by user:
+      // >= 4.00: Yeşil
+      // 3.50 - 3.99: Açık Yeşil
+      // 3.00 - 3.49: Sarı
+      // 2.50 - 2.99: Turuncu
+      // 2.00 - 2.49: Açık Kırmızı
+      // < 2.00: Koyu Kırmızı + "Büte Kaldınız" notification
+
+      if (gpa >= 4.00) {
+        card.classList.add('bg-emerald-700', 'border-emerald-500', 'text-white');
+        labelEl.textContent = 'Üstün Başarı (4.00+)';
+        state.lastToastUnderTwo = false;
+      } else if (gpa >= 3.50) {
+        card.classList.add('bg-lime-400', 'border-lime-500', 'text-lime-950');
+        labelEl.textContent = 'Çok İyi (3.50 - 3.99)';
+        state.lastToastUnderTwo = false;
+      } else if (gpa >= 3.00) {
+        card.classList.add('bg-yellow-300', 'border-yellow-400', 'text-yellow-950');
+        labelEl.textContent = 'İyi Durum (3.00 - 3.49)';
+        state.lastToastUnderTwo = false;
+      } else if (gpa >= 2.50) {
+        card.classList.add('bg-orange-400', 'border-orange-500', 'text-orange-950');
+        labelEl.textContent = 'Orta / Geliştirilmeli (2.50 - 2.99)';
+        state.lastToastUnderTwo = false;
+      } else if (gpa >= 2.00) {
+        card.classList.add('bg-rose-300', 'border-rose-400', 'text-rose-950');
+        labelEl.textContent = 'Kritik Sınır (2.00 - 2.49)';
+        state.lastToastUnderTwo = false;
+      } else {
+        // Under 2.00: Koyu Kırmızı
+        card.classList.add('bg-red-900', 'border-red-600', 'text-white');
+        labelEl.textContent = 'Yetersiz Kredi (< 2.00)';
+        butWarningBox.classList.remove('hidden');
+
+        if (triggerNotification && !state.lastToastUnderTwo) {
+          showToast(
+            'DİKKAT: BÜTE KALDINIZ!',
+            `Genel krediniz ${gpa.toFixed(2)} ile 2.00 sınırının altında kaldı. Bütünleme sınavlarına çalışmalısınız.`,
+            'danger'
+          );
+          state.lastToastUnderTwo = true;
+        }
+      }
+    }
+
+    // ==========================================
+    // STUDY RECOMMENDATIONS ANALYZER
+    // ==========================================
+    function updateRecommendations(analyses, anyGradeEntered) {
+      const listEl = document.getElementById('recommendations-list');
+
+      if (!anyGradeEntered) {
+        listEl.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs text-slate-500 text-center">
+            Ders notlarınızı girdikçe kredinize en çok etki edecek öncelikli dersler burada analiz edilecektir.
+          </div>
+        `;
+        return;
+      }
+
+      // Prioritize courses where cadet scored low or hasn't finished yet, weighted by credit
+      // Impact score: higher credit * lower average => higher priority to study
+      const priorityCourses = analyses
+        .filter(c => c.average100 < 75)
+        .sort((a, b) => {
+          const lossA = (100 - a.average100) * a.credit;
+          const lossB = (100 - b.average100) * b.credit;
+          return lossB - lossA;
+        })
+        .slice(0, 4);
+
+      if (priorityCourses.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold">
+            🎉 Tebrikler Harbiyeli! Tüm derslerde ortalamanız yüksek görünüyor. Mevcut temponuzu koruyun.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = priorityCourses.map(c => {
+        const isCritical = c.average100 <= 50;
+        const badgeStyle = isCritical
+          ? 'bg-red-100 text-red-800 border-red-200'
+          : 'bg-amber-100 text-amber-900 border-amber-200';
+        const reason = !c.hasVize && !c.hasFinal
+          ? 'Henüz not girilmedi'
+          : c.average100 <= 50
+            ? `Kaldı (Ort: ${c.average100.toFixed(1)})`
+            : c.average100 < 60
+              ? `Şartlı Geçiş (Ort: ${c.average100.toFixed(1)})`
+              : `Ortalamayı yükseltmek için (Ort: ${c.average100.toFixed(1)})`;
+
+        return `
+          <div class="p-3 rounded-2xl border ${badgeStyle} flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-xs sm:text-sm">${c.name}</div>
+              <div class="text-[11px] opacity-85 font-medium mt-0.5">${reason}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/80 font-black text-[11px] shrink-0">
+              ${c.credit} Kredi
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // UTILITY ACTIONS (SAMPLE FILL & RESET)
+    // ==========================================
+    function fillSampleGrades() {
+      const sample = {
+        mat1: { vize: 45, final: 40, mapOdevi: 10 },
+        ydil: { vize: 75, final: 80, mapOdevi: '' },
+        tdil1: { vize: 60, final: 55, mapOdevi: 15 },
+        yonetim: { vize: 50, final: 45, mapOdevi: 10 },
+        tarih: { vize: 70, final: 65, mapOdevi: 10 },
+        savas: { vize: 80, final: 85, mapOdevi: 5 },
+        psikoloji: { vize: 40, final: 50, mapOdevi: 10 },
+        bilgisayar: { vize: 65, final: 70, mapOdevi: 10 }
+      };
+
+      CURRICULUM.EA1.forEach(c => {
+        state.grades[c.id] = { ...sample[c.id] };
+      });
+      state.lastToastUnderTwo = false;
+      renderCourses();
+      recalculateAll(true);
+    }
+
+    function resetAllGrades() {
+      CURRICULUM.EA1.forEach(c => {
+        state.grades[c.id] = { vize: '', final: '', mapOdevi: '' };
+      });
+      state.lastToastUnderTwo = false;
+      hideToast();
+      renderCourses();
+      recalculateAll(false);
+    }
+
+    // ==========================================
+    // CUSTOM TOAST NOTIFICATION
+    // ==========================================
+    let toastTimeout = null;
+    function showToast(title, desc, type = 'danger') {
+      const toast = document.getElementById('global-toast');
+      const inner = document.getElementById('toast-inner');
+      const icon = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const descEl = document.getElementById('toast-desc');
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+
+      if (type === 'danger') {
+        inner.className = 'rounded-2xl shadow-2xl border-2 border-red-400 bg-red-900 text-white px-5 py-4 flex items-start gap-3.5 toast-enter';
+        icon.innerHTML = `<svg class="w-6 h-6 text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+      }
+
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 7000);
+    }
+
+    function hideToast() {
+      document.getElementById('global-toast').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
