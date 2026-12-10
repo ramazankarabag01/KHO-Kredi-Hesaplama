@@ -1,33 +1,41 @@
+İstediğiniz güncellemeleri mevcut tüm hesaplama kurallarını koruyarak uyguladım:
+
+1. **Yeni Ders Eklendi:** EA1 müfredatına **Yapay Zeka Okuryazarlığı (2 Kredi - Sabit)** dersi eklendi (MAP seçildiğinde bu derse de MAP ödevi alanı otomatik açılır).
+2. **Logo Güncellendi:** Kalkan arması tamamen kaldırılarak yerine sade, altın/kehribar tonlarında **piyade sınıf işareti (çatılmış 2 piyade tüfeği)** yerleştirildi.
+3. **Daha Sade Arayüz:** Gereksiz gölgeler, parlama efektleri, animasyonlar ve kalabalık rozetler temizlenerek daha düz, sade ve göz yormayan minimalist bir tasarıma geçildi.
+
+Aşağıdaki **tam kodu** kopyalayıp GitHub'daki `index.html` dosyasının içindeki eski kodun tamamını silerek (`Ctrl + A` -> `Backspace`) yapıştırabilirsiniz:
+
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MSÜ Kara Harp Okulu - 1. Sınıf Kredi Hesaplama</title>
+  <title>Kara Harp Okulu - 1. Sınıf Kredi Hesaplama</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #2c313c;
+      background-color: #2b303a;
       color: #f1f5f9;
       margin: 0;
       padding: 0;
     }
     .soft-card {
-      background-color: #39404d;
-      border: 1px solid #4b5563;
+      background-color: #353b47;
+      border: 1px solid #475061;
     }
     .soft-input {
-      background-color: #262b34;
-      border: 1px solid #4b5563;
+      background-color: #252932;
+      border: 1px solid #475061;
       color: #f8fafc;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease;
     }
     .soft-input:focus {
       outline: none;
       border-color: #eab308;
-      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
     }
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
@@ -37,94 +45,91 @@
     input[type=number] {
       -moz-appearance: textfield;
     }
-    @keyframes slideIn {
-      from { transform: translateY(-20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .toast-enter {
-      animation: slideIn 0.3s ease-out forwards;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- BİLDİRİM (TOAST) -->
-  <div id="global-toast" class="fixed top-5 right-5 z-50 hidden max-w-md w-full px-4 pointer-events-none">
-    <div id="toast-inner" class="rounded-2xl shadow-2xl border-2 px-5 py-4 flex items-start gap-3.5 toast-enter pointer-events-auto bg-red-900 border-red-400 text-white">
-      <div id="toast-icon" class="shrink-0 mt-0.5"></div>
+  <div id="global-toast" class="fixed top-4 right-4 z-50 hidden max-w-md w-full px-4">
+    <div id="toast-inner" class="rounded-xl border border-red-400 bg-red-900 text-white px-4 py-3.5 flex items-start gap-3">
       <div class="flex-1">
-        <h4 id="toast-title" class="font-extrabold text-sm tracking-wide uppercase"></h4>
-        <p id="toast-desc" class="text-xs mt-1 leading-relaxed opacity-95"></p>
+        <h4 id="toast-title" class="font-bold text-xs uppercase tracking-wide"></h4>
+        <p id="toast-desc" class="text-xs mt-1 leading-relaxed text-red-100"></p>
       </div>
-      <button type="button" onclick="hideToast()" class="text-white/70 hover:text-white text-lg font-bold leading-none">×</button>
+      <button type="button" onclick="hideToast()" class="text-white/70 hover:text-white text-base font-bold leading-none">×</button>
     </div>
   </div>
 
   <!-- 1. AŞAMA: GİRİŞ EKRANI -->
   <div id="login-screen" class="flex-1 flex items-center justify-center p-4">
-    <div class="soft-card w-full max-w-lg rounded-3xl p-8 shadow-2xl">
-      <div class="flex flex-col items-center text-center mb-7">
-        <!-- MSÜ KHO ARMASI -->
-        <div class="w-24 h-28 mb-4 flex items-center justify-center">
-          <svg viewBox="0 0 200 230" class="w-full h-full drop-shadow-lg">
-            <path d="M20,15 H180 V125 C180,175 140,205 100,220 C60,205 20,175 20,125 Z" fill="#5b1919" stroke="#facc15" stroke-width="6"/>
-            <path d="M28,23 H172 V123 C172,168 136,195 100,209 C64,195 28,168 28,123 Z" fill="none" stroke="#fde047" stroke-width="2"/>
-            <circle cx="100" cy="60" r="14" fill="#fef08a"/>
-            <g stroke="#fef08a" stroke-width="2">
-              <line x1="100" y1="36" x2="100" y2="43"/>
-              <line x1="100" y1="77" x2="100" y2="84"/>
-              <line x1="76" y1="60" x2="83" y2="60"/>
-              <line x1="117" y1="60" x2="124" y2="60"/>
-              <line x1="83" y1="43" x2="88" y2="48"/>
-              <line x1="112" y1="72" x2="117" y2="77"/>
-              <line x1="117" y1="43" x2="112" y2="48"/>
-              <line x1="88" y1="72" x2="83" y2="77"/>
+    <div class="soft-card w-full max-w-md rounded-2xl p-7">
+      <div class="flex flex-col items-center text-center mb-6">
+        <!-- PİYADE İŞARETİ: ÇATILMIŞ 2 PİYADE TÜFEĞİ -->
+        <div class="w-16 h-16 mb-3 flex items-center justify-center rounded-2xl bg-[#252932] border border-[#475061] p-2.5">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- Sol Alttan Sağ Üste Tüfek -->
+            <g stroke="#eab308" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- Namlu ve Gövde -->
+              <line x1="22" y1="78" x2="82" y2="18" stroke-width="3.2" />
+              <!-- Süngü Ucu -->
+              <line x1="82" y1="18" x2="90" y2="10" stroke-width="2" />
+              <!-- Dipçik -->
+              <path d="M12,88 L24,76 L27,79 L16,91 Z" fill="#eab308" stroke-width="1.5" />
+              <!-- El Kundağı / Mekanizma -->
+              <line x1="36" y1="64" x2="54" y2="46" stroke-width="4.5" />
+              <!-- Tetik Korkuluğu -->
+              <circle cx="33" cy="69" r="2.2" stroke-width="1.5" />
             </g>
-            <circle cx="98" cy="100" r="10" fill="#ffffff"/>
-            <circle cx="101" cy="100" r="8" fill="#5b1919"/>
-            <polygon points="110,100 105,102 106,97 103,94 108,94" fill="#ffffff"/>
-            <line x1="65" y1="150" x2="135" y2="115" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
-            <line x1="135" y1="150" x2="65" y2="115" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
-            <path d="M84,135 C84,122 116,122 116,135 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
-            <text x="100" y="168" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" letter-spacing="1">1834</text>
-            <text x="100" y="188" text-anchor="middle" fill="#facc15" font-size="11" font-weight="800" letter-spacing="0.5">MSÜ KARA HARP OKULU</text>
+            <!-- Sağ Alttan Sol Üste Tüfek -->
+            <g stroke="#eab308" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- Namlu ve Gövde -->
+              <line x1="78" y1="78" x2="18" y2="18" stroke-width="3.2" />
+              <!-- Süngü Ucu -->
+              <line x1="18" y1="18" x2="10" y2="10" stroke-width="2" />
+              <!-- Dipçik -->
+              <path d="M88,88 L76,76 L73,79 L84,91 Z" fill="#eab308" stroke-width="1.5" />
+              <!-- El Kundağı / Mekanizma -->
+              <line x1="64" y1="64" x2="46" y2="46" stroke-width="4.5" />
+              <!-- Tetik Korkuluğu -->
+              <circle cx="67" cy="69" r="2.2" stroke-width="1.5" />
+            </g>
           </svg>
         </div>
-        <h1 class="text-2xl font-extrabold text-slate-100 tracking-tight">KARA HARP OKULU</h1>
-        <p class="text-sm text-amber-400 font-semibold mt-1">1. Sınıf Harbiyeli Kredi & Büt Hesaplama Sistemi</p>
+        <h1 class="text-xl font-bold text-slate-100">Kara Harp Okulu</h1>
+        <p class="text-xs text-slate-400 mt-1">1. Sınıf Kredi & Bütünleme Hesaplama</p>
       </div>
 
-      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Adınız</label>
-            <input type="text" id="first-name" required placeholder="Örn: Ahmet" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-medium" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Adınız</label>
+            <input type="text" id="first-name" required placeholder="Ad" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Soyadınız</label>
-            <input type="text" id="last-name" required placeholder="Örn: Yılmaz" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-medium" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Soyadınız</label>
+            <input type="text" id="last-name" required placeholder="Soyad" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Öğrenci Statüsü Seçiniz</label>
-          <div class="grid grid-cols-1 gap-3">
-            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#262b34] border border-slate-600 cursor-pointer hover:border-amber-400 transition">
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Öğrenci Statüsü</label>
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-[#252932] border border-[#475061] cursor-pointer hover:border-amber-400">
               <input type="radio" name="student-type" value="TURK" checked class="w-4 h-4 accent-amber-400" />
-              <span class="text-sm font-bold text-slate-100">Türk Harbiyeli</span>
+              <span class="text-sm font-medium text-slate-100">Türk Harbiyeli</span>
             </label>
-            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#262b34] border border-slate-600 cursor-pointer hover:border-amber-400 transition">
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-[#252932] border border-[#475061] cursor-pointer hover:border-amber-400">
               <input type="radio" name="student-type" value="MAP" class="w-4 h-4 accent-amber-400" />
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-sm font-bold text-slate-100">MAP (Misafir Askeri Personel)</span>
-                <span class="text-xs text-amber-300 font-medium">(KKTC'liler artık MAP değil 😄)</span>
+                <span class="text-sm font-medium text-slate-100">MAP</span>
+                <span class="text-xs text-amber-300">(KKTC'liler artık MAP değil 😄)</span>
               </div>
             </label>
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm tracking-wide shadow-lg transition cursor-pointer">
-          DEVAM ET →
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+          Devam Et →
         </button>
       </form>
     </div>
@@ -132,52 +137,40 @@
 
   <!-- 2. AŞAMA: HESAPLAMA TÜRÜ SEÇİM KUTUSU (VİZE / GENEL) -->
   <div id="mode-screen" class="hidden flex-1 flex items-center justify-center p-4">
-    <div class="soft-card w-full max-w-xl rounded-3xl p-8 shadow-2xl">
-      <div class="text-center mb-7">
-        <span id="mode-welcome-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#262b34] border border-slate-600 text-xs font-bold text-amber-400 mb-3"></span>
-        <h2 class="text-2xl font-extrabold text-slate-100">Hesaplama Türünü Seçiniz</h2>
-        <p class="text-sm text-slate-300 mt-1.5">Yalnızca vize notlarınızla mı yoksa vize ve final notlarınızla birlikte mi kredi hesaplamak istiyorsunuz?</p>
+    <div class="soft-card w-full max-w-lg rounded-2xl p-7">
+      <div class="text-center mb-6">
+        <span id="mode-welcome-badge" class="inline-block px-3 py-1 rounded-lg bg-[#252932] border border-[#475061] text-xs font-medium text-amber-400 mb-2.5"></span>
+        <h2 class="text-xl font-bold text-slate-100">Hesaplama Türü Seçiniz</h2>
+        <p class="text-xs text-slate-400 mt-1">Vize notlarınızı veya dönem sonu genel kredinizi hesaplayabilirsiniz.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- SEÇENEK 1: VİZE KREDİSİ HESAPLA -->
-        <button type="button" onclick="selectCalcMode('VIZE')" class="text-left p-6 rounded-2xl bg-[#262b34] border-2 border-slate-600 hover:border-amber-400 hover:bg-[#2a303b] transition group cursor-pointer flex flex-col justify-between">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button type="button" onclick="selectCalcMode('VIZE')" class="text-left p-5 rounded-xl bg-[#252932] border border-[#475061] hover:border-amber-400 transition cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center font-black text-lg mb-4 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
-              V
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-100 group-hover:text-amber-400 transition">Vize Kredisi Hesapla</h3>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-              Sadece tek not girişi (Vize notları) ile ders kredilerinize göre mevcut vize ortalamanızı hesaplar ve final hedeflerinizi gösterir.
+            <h3 class="text-base font-bold text-slate-100">Vize Kredisi Hesapla</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Tek not girişi (Vize) ile mevcut vize kredinizi ve final hedeflerinizi hesaplar.
             </p>
           </div>
-          <div class="mt-5 text-xs font-extrabold text-amber-400 flex items-center gap-1">
-            Vize Ekranına Git →
-          </div>
+          <div class="mt-4 text-xs font-semibold text-amber-400">Seç →</div>
         </button>
 
-        <!-- SEÇENEK 2: GENEL KREDİ HESAPLA -->
-        <button type="button" onclick="selectCalcMode('GENEL')" class="text-left p-6 rounded-2xl bg-[#262b34] border-2 border-slate-600 hover:border-amber-400 hover:bg-[#2a303b] transition group cursor-pointer flex flex-col justify-between">
+        <button type="button" onclick="selectCalcMode('GENEL')" class="text-left p-5 rounded-xl bg-[#252932] border border-[#475061] hover:border-amber-400 transition cursor-pointer flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center font-black text-lg mb-4 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
-              G
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-100 group-hover:text-amber-400 transition">Genel Kredi Hesapla</h3>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-              Vize (%40), Final (%60) ve MAP ödevi notlarınızla dönem sonu genel kredinizi, geçme/kalma durumunu ve büt notlarını hesaplar.
+            <h3 class="text-base font-bold text-slate-100">Genel Kredi Hesapla</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Vize (%40), Final (%60) ve MAP ödevi ile genel kredinizi ve büt durumunu hesaplar.
             </p>
           </div>
-          <div class="mt-5 text-xs font-extrabold text-amber-400 flex items-center gap-1">
-            Genel Kredi Ekranına Git →
-          </div>
+          <div class="mt-4 text-xs font-semibold text-amber-400">Seç →</div>
         </button>
       </div>
 
-      <div class="mt-6 pt-5 border-t border-slate-600/70 flex justify-between items-center">
-        <button type="button" onclick="backToLogin()" class="text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
-          ← İsim / Statü Düzenle
+      <div class="mt-5 pt-4 border-t border-[#475061] flex justify-between items-center">
+        <button type="button" onclick="backToLogin()" class="text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer">
+          ← Geri Dön
         </button>
-        <span class="text-xs text-slate-400">MSÜ Kara Harp Okulu 1. Sınıf</span>
+        <span class="text-xs text-slate-500">1. Sınıf Harbiyeli</span>
       </div>
     </div>
   </div>
@@ -185,38 +178,44 @@
   <!-- 3. AŞAMA: ANA UYGULAMA EKRANI -->
   <div id="app-screen" class="hidden flex-1 flex flex-col">
     <!-- ÜST BAR -->
-    <header class="bg-[#232730] border-b border-slate-700 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <header class="bg-[#232730] border-b border-[#475061] sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-12 shrink-0">
-            <svg viewBox="0 0 200 230" class="w-full h-full">
-              <path d="M20,15 H180 V125 C180,175 140,205 100,220 C60,205 20,175 20,125 Z" fill="#5b1919" stroke="#facc15" stroke-width="8"/>
-              <circle cx="100" cy="60" r="15" fill="#fef08a"/>
-              <circle cx="98" cy="100" r="11" fill="#ffffff"/>
-              <circle cx="101" cy="100" r="8.5" fill="#5b1919"/>
-              <line x1="65" y1="150" x2="135" y2="115" stroke="#facc15" stroke-width="5"/>
-              <line x1="135" y1="150" x2="65" y2="115" stroke="#facc15" stroke-width="5"/>
-              <text x="100" y="176" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900">1834</text>
+          <!-- PİYADE İŞARETİ -->
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[#2b303a] border border-[#475061] p-1.5 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <g stroke="#eab308" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <line x1="22" y1="78" x2="82" y2="18" stroke-width="3.5" />
+                <line x1="82" y1="18" x2="90" y2="10" stroke-width="2.2" />
+                <path d="M12,88 L24,76 L27,79 L16,91 Z" fill="#eab308" stroke-width="1.5" />
+                <line x1="36" y1="64" x2="54" y2="46" stroke-width="5" />
+              </g>
+              <g stroke="#eab308" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <line x1="78" y1="78" x2="18" y2="18" stroke-width="3.5" />
+                <line x1="18" y1="18" x2="10" y2="10" stroke-width="2.2" />
+                <path d="M88,88 L76,76 L73,79 L84,91 Z" fill="#eab308" stroke-width="1.5" />
+                <line x1="64" y1="64" x2="46" y2="46" stroke-width="5" />
+              </g>
             </svg>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold text-slate-100 leading-tight">MSÜ KARA HARP OKULU</h1>
-              <span id="active-mode-pill" class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"></span>
+              <h1 class="text-sm sm:text-base font-bold text-slate-100">Kara Harp Okulu</h1>
+              <span id="active-mode-pill" class="px-2 py-0.5 rounded bg-[#353b47] border border-[#475061] text-amber-400 text-xs font-semibold"></span>
             </div>
-            <p class="text-xs text-slate-400">1. Sınıf Kredi & Bütünleme Hesaplama Sistemi</p>
+            <p class="text-xs text-slate-400">1. Sınıf Kredi Hesaplama</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <div class="text-right mr-1">
-            <div id="display-name" class="text-sm font-bold text-slate-100"></div>
-            <div id="display-status" class="text-xs font-semibold text-amber-400"></div>
+        <div class="flex items-center gap-2">
+          <div class="text-right mr-2">
+            <div id="display-name" class="text-xs sm:text-sm font-semibold text-slate-100"></div>
+            <div id="display-status" class="text-xs text-amber-400"></div>
           </div>
-          <button type="button" onclick="openModeScreen()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-xs font-bold text-amber-300 transition cursor-pointer">
+          <button type="button" onclick="openModeScreen()" class="px-3 py-1.5 rounded-lg bg-[#353b47] border border-[#475061] hover:border-amber-400 text-xs font-medium text-slate-200 cursor-pointer">
             Mod Değiştir
           </button>
-          <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 transition cursor-pointer">
+          <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-[#353b47] border border-[#475061] hover:border-slate-400 text-xs font-medium text-slate-300 cursor-pointer">
             Çıkış
           </button>
         </div>
@@ -224,77 +223,77 @@
     </header>
 
     <!-- İÇERİK -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
       <!-- BÖLÜM SEÇİMİ -->
-      <div class="soft-card rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="soft-card rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Okuduğunuz Bölüm</span>
-          <span class="text-sm font-semibold text-slate-200">Program seçimi yapınız (Şu an EA1 aktif)</span>
+          <span class="text-xs font-semibold text-slate-400 block">Bölüm Seçimi</span>
+          <span class="text-xs text-slate-300">Şu an EA1 müfredatı aktiftir</span>
         </div>
         <div class="flex flex-wrap gap-2" id="program-tabs">
-          <button type="button" onclick="selectProgram('EA1')" data-prog="EA1" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-slate-950 shadow cursor-pointer">EA1</button>
-          <button type="button" onclick="selectProgram('EA2')" data-prog="EA2" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">EA2</button>
-          <button type="button" onclick="selectProgram('SAY1')" data-prog="SAY1" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">SAY1</button>
-          <button type="button" onclick="selectProgram('SAY2')" data-prog="SAY2" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">SAY2</button>
+          <button type="button" onclick="selectProgram('EA1')" data-prog="EA1" class="prog-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">EA1</button>
+          <button type="button" onclick="selectProgram('EA2')" data-prog="EA2" class="prog-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#252932] text-slate-300 border border-[#475061] hover:border-slate-400 cursor-pointer">EA2</button>
+          <button type="button" onclick="selectProgram('SAY1')" data-prog="SAY1" class="prog-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#252932] text-slate-300 border border-[#475061] hover:border-slate-400 cursor-pointer">SAY1</button>
+          <button type="button" onclick="selectProgram('SAY2')" data-prog="SAY2" class="prog-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#252932] text-slate-300 border border-[#475061] hover:border-slate-400 cursor-pointer">SAY2</button>
         </div>
       </div>
 
-      <!-- ANA GRID: SOL DERSLER, SAĞ SONUÇ PANELİ -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- ANA GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- SOL TARAF: DERS LİSTESİ -->
-        <div class="lg:col-span-8 space-y-4">
-          <div id="courses-container" class="space-y-4"></div>
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="courses-container" class="space-y-3.5"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <button type="button" onclick="resetGrades()" class="px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-bold transition cursor-pointer">
+            <button type="button" onclick="resetGrades()" class="px-4 py-2.5 rounded-xl bg-[#353b47] border border-[#475061] hover:border-slate-400 text-slate-300 text-xs font-semibold cursor-pointer">
               Notları Temizle
             </button>
-            <button type="button" id="main-calc-btn" onclick="calculateAll(true)" class="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold tracking-wide shadow-lg transition cursor-pointer">
+            <button type="button" id="main-calc-btn" onclick="calculateAll(true)" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold cursor-pointer">
               GENEL KREDİYİ HESAPLA
             </button>
           </div>
         </div>
 
-        <!-- SAĞ TARAF: GENEL KREDİ VE ÇALIŞILMASI GEREKEN DERSLER -->
-        <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-          <div id="gpa-card" class="rounded-3xl p-6 border-2 border-slate-600 bg-[#39404d] shadow-xl transition-all duration-300">
-            <div class="flex items-center justify-between mb-2">
-              <span id="gpa-card-title" class="text-xs font-extrabold uppercase tracking-wider opacity-85">Genel Ağırlıklı Kredi</span>
-              <span id="gpa-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-black/25">BEKLENİYOR</span>
+        <!-- SAĞ TARAF: SONUÇ PANELİ -->
+        <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div id="gpa-card" class="rounded-2xl p-5 border border-[#475061] bg-[#353b47] transition-colors duration-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="gpa-card-title" class="text-xs font-semibold uppercase tracking-wide opacity-85">Genel Ağırlıklı Kredi</span>
+              <span id="gpa-badge" class="px-2 py-0.5 rounded text-xs font-bold bg-black/20">BEKLENİYOR</span>
             </div>
-            <div class="flex items-baseline gap-2 my-3">
-              <span id="gpa-value" class="text-5xl font-black tracking-tight">--</span>
-              <span class="text-lg font-bold opacity-75">/ 4.00</span>
+            <div class="flex items-baseline gap-1.5 my-2">
+              <span id="gpa-value" class="text-4xl font-extrabold">--</span>
+              <span class="text-base font-semibold opacity-75">/ 4.00</span>
             </div>
-            <p id="gpa-status-text" class="text-sm font-bold leading-snug">
+            <p id="gpa-status-text" class="text-xs font-medium leading-relaxed">
               Notlarınızı girip hesapla butonuna basınız.
             </p>
-            <div class="mt-4 pt-4 border-t border-white/15 flex justify-between text-xs font-semibold opacity-90">
+            <div class="mt-4 pt-3 border-t border-white/15 flex justify-between text-xs opacity-90">
               <span>Toplam Kredi: <strong id="total-credits-text">0</strong></span>
               <span>100'lük Ort: <strong id="avg-100-text">--</strong></span>
             </div>
           </div>
 
           <!-- YÜKSELTİLMESİ GEREKEN DERSLER -->
-          <div class="soft-card rounded-3xl p-6 shadow-xl">
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-400 mb-1">Krediyi Yükseltmek İçin</h3>
-            <p class="text-xs text-slate-300 mb-4">Öncelikli çalışmanız gereken dersler (Ağırlık ve not durumuna göre):</p>
-            <div id="priority-courses" class="space-y-2.5">
-              <div class="text-xs text-slate-400 bg-[#262b34] p-3.5 rounded-xl border border-slate-700">
-                Hesaplama yapıldığında öncelikli dersler burada listelenecektir.
+          <div class="soft-card rounded-2xl p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-amber-400 mb-1">Krediyi Yükseltmek İçin</h3>
+            <p class="text-xs text-slate-400 mb-3">Öncelikli çalışmanız gereken dersler:</p>
+            <div id="priority-courses" class="space-y-2">
+              <div class="text-xs text-slate-400 bg-[#252932] p-3 rounded-xl border border-[#475061]">
+                Hesaplama yapıldığında öncelikli dersler burada listelenir.
               </div>
             </div>
           </div>
 
-          <!-- RENK SKALASI BİLGİSİ -->
-          <div class="soft-card rounded-2xl p-4 text-xs space-y-1.5">
-            <div class="font-bold text-slate-200 mb-2">Kredi Durum Renk Skalası:</div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-700 inline-block"></span><span>4.00 ve üstü: Yeşil</span></div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-lime-500 inline-block"></span><span>3.50 - 3.99: Açık Yeşil</span></div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span><span>3.00 - 3.49: Sarı</span></div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span><span>2.50 - 2.99: Turuncu</span></div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span><span>2.00 - 2.49: Açık Kırmızı</span></div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-900 border border-red-400 inline-block"></span><span>2.00 altı: Koyu Kırmızı (Kritik / Büt Sınırı)</span></div>
+          <!-- RENK SKALASI -->
+          <div class="soft-card rounded-2xl p-4 text-xs space-y-1.5 text-slate-300">
+            <div class="font-semibold text-slate-200 mb-1.5">Renk Skalası:</div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-green-700 inline-block"></span><span>4.00 ve üstü: Yeşil</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-lime-500 inline-block"></span><span>3.50 - 3.99: Açık Yeşil</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span><span>3.00 - 3.49: Sarı</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span><span>2.50 - 2.99: Turuncu</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block"></span><span>2.00 - 2.49: Açık Kırmızı</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-900 border border-red-400 inline-block"></span><span>2.00 altı: Koyu Kırmızı (Büte Kalma)</span></div>
           </div>
         </div>
       </div>
@@ -311,7 +310,8 @@
         { id: 'tarih', name: 'Tarih', credit: 2, locked: true, isForeignLang: false },
         { id: 'savas', name: 'Savaş ve Ordu', credit: 2, locked: true, isForeignLang: false },
         { id: 'psikoloji', name: 'Psikolojiye Giriş', credit: 2, locked: true, isForeignLang: false },
-        { id: 'bilgisayar', name: 'Bilgisayar', credit: 2, locked: true, isForeignLang: false }
+        { id: 'bilgisayar', name: 'Bilgisayar', credit: 2, locked: true, isForeignLang: false },
+        { id: 'yapayzeka', name: 'Yapay Zeka Okuryazarlığı', credit: 2, locked: true, isForeignLang: false }
       ],
       EA2: [],
       SAY1: [],
@@ -322,7 +322,7 @@
       firstName: '',
       lastName: '',
       studentType: 'TURK',
-      calcMode: 'VIZE', // 'VIZE' veya 'GENEL'
+      calcMode: 'VIZE',
       program: 'EA1',
       grades: {}
     };
@@ -335,14 +335,13 @@
       document.getElementById('toast-desc').textContent = desc;
       toast.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 6500);
+      toastTimer = setTimeout(hideToast, 6000);
     }
 
     function hideToast() {
       document.getElementById('global-toast').classList.add('hidden');
     }
 
-    // 1. AŞAMA -> 2. AŞAMA (MOD SEÇİM KUTUSU)
     function handleLogin(e) {
       e.preventDefault();
       const fn = document.getElementById('first-name').value.trim();
@@ -381,7 +380,6 @@
       hideToast();
     }
 
-    // 2. AŞAMA -> 3. AŞAMA (SEÇİLEN MODA GÖRE HESAPLAMA EKRANI)
     function selectCalcMode(mode) {
       state.calcMode = mode;
 
@@ -390,11 +388,11 @@
       const gpaTitle = document.getElementById('gpa-card-title');
 
       if (mode === 'VIZE') {
-        modePill.textContent = 'VİZE MODU';
+        modePill.textContent = 'Vize Modu';
         calcBtn.textContent = 'VİZE KREDİSİNİ HESAPLA';
         gpaTitle.textContent = 'Vize Ağırlıklı Kredi';
       } else {
-        modePill.textContent = 'GENEL KREDİ MODU';
+        modePill.textContent = 'Genel Kredi Modu';
         calcBtn.textContent = 'GENEL KREDİYİ HESAPLA';
         gpaTitle.textContent = 'Genel Ağırlıklı Kredi';
       }
@@ -419,9 +417,9 @@
       state.program = prog;
       document.querySelectorAll('.prog-btn').forEach(btn => {
         if (btn.dataset.prog === prog) {
-          btn.className = 'prog-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-slate-950 shadow cursor-pointer';
+          btn.className = 'prog-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer';
         } else {
-          btn.className = 'prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer';
+          btn.className = 'prog-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#252932] text-slate-300 border border-[#475061] hover:border-slate-400 cursor-pointer';
         }
       });
       initGradesForProgram(prog);
@@ -450,9 +448,9 @@
 
       if (list.length === 0) {
         container.innerHTML = `
-          <div class="soft-card rounded-2xl p-8 text-center">
-            <h3 class="text-lg font-extrabold text-amber-400 mb-2">${state.program} Programı Dersleri Henüz Eklenmedi</h3>
-            <p class="text-sm text-slate-300">Şu an yalnızca <strong>EA1</strong> programı aktiftir. Yukarıdan EA1 sekmesini seçerek hesaplama yapabilirsiniz.</p>
+          <div class="soft-card rounded-2xl p-6 text-center">
+            <h3 class="text-sm font-bold text-amber-400 mb-1">${state.program} Programı Henüz Eklenmedi</h3>
+            <p class="text-xs text-slate-400">Şu an yalnızca EA1 programı aktiftir.</p>
           </div>
         `;
         return;
@@ -466,69 +464,66 @@
         const showMapInput = !isVizeOnly && isMap && !course.isForeignLang;
 
         const creditHtml = course.locked
-          ? `<span class="inline-flex items-center px-3 py-1 rounded-lg bg-[#262b34] border border-slate-600 text-xs font-extrabold text-amber-400">Kredi: ${course.credit} (Sabit)</span>`
+          ? `<span class="text-xs font-semibold text-slate-300 bg-[#252932] border border-[#475061] px-2.5 py-1 rounded-lg">Kredi: <strong class="text-amber-400">${course.credit}</strong></span>`
           : `<div class="flex items-center gap-2">
-               <span class="text-xs font-bold text-amber-300">Kredi Seçiniz (Zorunlu):</span>
-               <select onchange="updateCredit('${course.id}', this.value)" id="credit-${course.id}" class="soft-input rounded-lg px-3 py-1.5 text-xs font-extrabold text-amber-400 cursor-pointer">
+               <span class="text-xs text-amber-300 font-medium">Kredi Seçiniz:</span>
+               <select onchange="updateCredit('${course.id}', this.value)" id="credit-${course.id}" class="soft-input rounded-lg px-2.5 py-1 text-xs font-bold text-amber-400 cursor-pointer">
                  <option value="">-- Seçiniz --</option>
                  <option value="2" ${g.selectedCredit == 2 ? 'selected' : ''}>2 Kredi</option>
                  <option value="3" ${g.selectedCredit == 3 ? 'selected' : ''}>3 Kredi</option>
                </select>
              </div>`;
 
-        // VİZE MODUNDA TEK NOT GİRİŞİ, GENEL KREDİ MODUNDA VİZE + FİNAL (+ MAP ÖDEVİ)
         const inputsHtml = isVizeOnly
           ? `
-            <div class="grid grid-cols-1 gap-3.5">
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Vize Sınav Notu (100 Üzerinden)</label>
-                <input type="number" min="0" max="100" step="0.01" placeholder="Vize notunuzu giriniz (0 - 100)"
-                  value="${g.vize}"
-                  oninput="updateGrade('${course.id}', 'vize', this.value)"
-                  class="soft-input w-full rounded-xl px-4 py-2.5 text-sm font-bold" />
-              </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Vize Notu (0 - 100)</label>
+              <input type="number" min="0" max="100" step="0.01" placeholder="Not giriniz"
+                value="${g.vize}"
+                oninput="updateGrade('${course.id}', 'vize', this.value)"
+                class="soft-input w-full rounded-xl px-3.5 py-2 text-sm font-semibold" />
             </div>
           `
           : `
-            <div class="grid grid-cols-1 ${showMapInput ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3.5">
+            <div class="grid grid-cols-1 ${showMapInput ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Vize Notu (%40)</label>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Vize (%40)</label>
                 <input type="number" min="0" max="100" step="0.01" placeholder="0 - 100"
                   value="${g.vize}"
                   oninput="updateGrade('${course.id}', 'vize', this.value)"
-                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+                  class="soft-input w-full rounded-xl px-3.5 py-2 text-sm font-semibold" />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Final Notu (%60)</label>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Final (%60)</label>
                 <input type="number" min="0" max="100" step="0.01" placeholder="0 - 100"
                   value="${g.final}"
                   oninput="updateGrade('${course.id}', 'final', this.value)"
-                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+                  class="soft-input w-full rounded-xl px-3.5 py-2 text-sm font-semibold" />
               </div>
 
               ${showMapInput ? `
               <div>
-                <label class="block text-xs font-bold text-amber-300 mb-1">MAP Ödevi (+Final)</label>
+                <label class="block text-xs font-medium text-amber-300 mb-1">MAP Ödevi (+Final)</label>
                 <input type="number" min="0" max="100" step="0.01" placeholder="0"
                   value="${g.mapHw}"
                   oninput="updateGrade('${course.id}', 'mapHw', this.value)"
-                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold border-amber-500/50" />
+                  class="soft-input w-full rounded-xl px-3.5 py-2 text-sm font-semibold" />
               </div>` : ''}
             </div>
           `;
 
         return `
-          <div class="soft-card rounded-2xl p-5 shadow-md" id="card-${course.id}">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-600/80">
-              <h3 class="text-base font-extrabold text-slate-100">${course.name}</h3>
+          <div class="soft-card rounded-2xl p-4" id="card-${course.id}">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#475061]">
+              <h3 class="text-sm font-bold text-slate-100">${course.name}</h3>
               ${creditHtml}
             </div>
 
             ${inputsHtml}
 
-            <div id="result-${course.id}" class="mt-4 pt-3 border-t border-slate-600/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-slate-400">${isVizeOnly ? 'Vize notu girildiğinde final hedefi burada görünür.' : 'Not girildiğinde ders ortalaması ve büt durumu burada görünür.'}</span>
+            <div id="result-${course.id}" class="mt-3 pt-2.5 border-t border-[#475061]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-400">${isVizeOnly ? 'Vize notu girildiğinde final hedefi görünür.' : 'Not girildiğinde ders durumu ve büt hedefi görünür.'}</span>
             </div>
           </div>
         `;
@@ -562,17 +557,17 @@
 
     function resetSummaryCard() {
       const card = document.getElementById('gpa-card');
-      card.className = 'rounded-3xl p-6 border-2 border-slate-600 bg-[#39404d] text-slate-100 shadow-xl transition-all duration-300';
+      card.className = 'rounded-2xl p-5 border border-[#475061] bg-[#353b47] text-slate-100 transition-colors duration-200';
       document.getElementById('gpa-value').textContent = '--';
       document.getElementById('gpa-badge').textContent = 'BEKLENİYOR';
       document.getElementById('gpa-status-text').textContent = state.calcMode === 'VIZE'
-        ? 'Vize notlarınızı girip "Vize Kredisini Hesapla" butonuna basınız.'
-        : 'Notlarınızı girip "Genel Krediyi Hesapla" butonuna basınız.';
+        ? 'Vize notlarınızı girip hesapla butonuna basınız.'
+        : 'Notlarınızı girip hesapla butonuna basınız.';
       document.getElementById('total-credits-text').textContent = '0';
       document.getElementById('avg-100-text').textContent = '--';
       document.getElementById('priority-courses').innerHTML = `
-        <div class="text-xs text-slate-400 bg-[#262b34] p-3.5 rounded-xl border border-slate-700">
-          Hesaplama yapıldığında öncelikli dersler burada listelenecektir.
+        <div class="text-xs text-slate-400 bg-[#252932] p-3 rounded-xl border border-[#475061]">
+          Hesaplama yapıldığında öncelikli dersler burada listelenir.
         </div>`;
     }
 
@@ -580,14 +575,13 @@
       const list = PROGRAMS[state.program] || [];
       if (list.length === 0) return;
 
-      // Kredi seçimi zorunluluğu kontrolü
       for (const c of list) {
         if (!c.locked) {
           const sel = state.grades[c.id].selectedCredit;
           if (!sel || (sel !== 2 && sel !== 3)) {
             if (isManualClick) {
               showToast(
-                'Kredi Seçimi Eksik!',
+                'Kredi Seçimi Eksik',
                 `"${c.name}" dersi için lütfen 2 veya 3 kredi seçimi yapınız. Seçim yapılmadan hesaplama yapılamaz.`
               );
               const el = document.getElementById(`credit-${c.id}`);
@@ -614,7 +608,6 @@
         const hasFinal = g.final !== '' && !isNaN(Number(g.final));
 
         if (isVizeOnly) {
-          // VİZE MODU HESAPLAMASI
           if (!hasVize) {
             resDiv.innerHTML = `<span class="text-slate-400">Vize notu bekleniyor.</span>`;
             return;
@@ -630,19 +623,19 @@
 
           let badgeHtml = '';
           if (vize > 60) {
-            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-emerald-600/30 border border-emerald-400 text-emerald-300 font-extrabold">VİZE İYİ (${vize.toFixed(2)})</span>`;
+            badgeHtml = `<span class="px-2 py-0.5 rounded bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 font-bold">VİZE İYİ (${vize.toFixed(2)})</span>`;
           } else if (vize > 50) {
-            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-amber-500/30 border border-amber-400 text-amber-200 font-extrabold">SINIRDA (${vize.toFixed(2)})</span>`;
+            badgeHtml = `<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-500/50 text-amber-200 font-bold">SINIRDA (${vize.toFixed(2)})</span>`;
           } else {
-            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-red-600/80 text-white font-extrabold">DÜŞÜK VİZE (${vize.toFixed(2)})</span>`;
+            badgeHtml = `<span class="px-2 py-0.5 rounded bg-red-600/80 text-white font-bold">DÜŞÜK VİZE (${vize.toFixed(2)})</span>`;
           }
 
           const f50Text = reqFinal50 > 100 ? '100 üzeri' : reqFinal50.toFixed(1);
           const f60Text = reqFinal60 > 100 ? '100 üzeri' : reqFinal60.toFixed(1);
 
           resDiv.innerHTML = `
-            <div class="flex items-center gap-2">${badgeHtml}</div>
-            <div class="text-slate-200">Final Hedefi → Şartlı (50+): <strong class="text-amber-300">${f50Text}</strong> | Geçer (60+): <strong class="text-emerald-300">${f60Text}</strong></div>
+            <div>${badgeHtml}</div>
+            <div class="text-slate-300">Final Hedefi → Şartlı (50+): <strong class="text-amber-300">${f50Text}</strong> | Geçer (60+): <strong class="text-emerald-300">${f60Text}</strong></div>
           `;
 
           courseAnalyses.push({
@@ -653,7 +646,6 @@
           });
 
         } else {
-          // GENEL KREDİ MODU HESAPLAMASI (AYNI ŞEKİLDE DEVAM)
           if (!hasVize && !hasFinal) {
             resDiv.innerHTML = `<span class="text-slate-400">Vize ve final notu bekleniyor.</span>`;
             return;
@@ -679,20 +671,20 @@
           let butInfo = '';
 
           if (avg > 60) {
-            statusBadge = `<span class="px-2.5 py-1 rounded-md bg-emerald-600/30 border border-emerald-400 text-emerald-300 font-extrabold">DERSTEN GEÇTİ (${avg.toFixed(2)})</span>`;
-            butInfo = `<span class="text-emerald-300 font-semibold">Büte gerek yok</span>`;
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 font-bold">DERSTEN GEÇTİ (${avg.toFixed(2)})</span>`;
+            butInfo = `<span class="text-emerald-300">Büte gerek yok</span>`;
           } else if (avg > 50 && avg <= 60) {
-            statusBadge = `<span class="px-2.5 py-1 rounded-md bg-amber-500/30 border border-amber-400 text-amber-200 font-extrabold">ŞARTLI GEÇTİ (${avg.toFixed(2)})</span>`;
-            butInfo = `<span class="text-slate-200">Kesin geçiş (60+) için Büt: <strong class="text-amber-300">${reqFor60 > 100 ? 'Mümkün değil' : reqFor60.toFixed(1)}</strong></span>`;
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-500/50 text-amber-200 font-bold">ŞARTLI GEÇTİ (${avg.toFixed(2)})</span>`;
+            butInfo = `<span class="text-slate-300">Kesin geçiş (60+) için Büt: <strong class="text-amber-300">${reqFor60 > 100 ? 'Mümkün değil' : reqFor60.toFixed(1)}</strong></span>`;
           } else {
-            statusBadge = `<span class="px-3 py-1 rounded-md bg-red-600 text-white font-black tracking-wider shadow animate-pulse">KALDI! (${avg.toFixed(2)})</span>`;
+            statusBadge = `<span class="px-2.5 py-0.5 rounded bg-red-600 text-white font-extrabold">KALDI! (${avg.toFixed(2)})</span>`;
             const s50Text = reqFor50 > 100 ? '100 üzeri' : reqFor50.toFixed(1);
             const s60Text = reqFor60 > 100 ? '100 üzeri' : reqFor60.toFixed(1);
-            butInfo = `<span class="text-red-300 font-bold">Büt Hedefi → Şartlı: <strong>${s50Text}</strong> | Geçer: <strong>${s60Text}</strong></span>`;
+            butInfo = `<span class="text-red-300">Büt Hedefi → Şartlı: <strong>${s50Text}</strong> | Geçer: <strong>${s60Text}</strong></span>`;
           }
 
           resDiv.innerHTML = `
-            <div class="flex items-center gap-2">${statusBadge}</div>
+            <div>${statusBadge}</div>
             <div>${butInfo}</div>
           `;
 
@@ -723,36 +715,35 @@
       document.getElementById('total-credits-text').textContent = totalCredits;
       document.getElementById('avg-100-text').textContent = avg100.toFixed(2);
 
-      // Renk Skalası
       if (gpa4 >= 4.0) {
-        card.className = 'rounded-3xl p-6 border-2 border-green-300 bg-green-700 text-white shadow-xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-green-400 bg-green-700 text-white transition-colors duration-200';
         badge.textContent = 'MÜKEMMEL';
-        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız mükemmel seviyede (Yeşil)!' : 'Üstün başarı seviyesi! Kredi durumunuz yeşil.';
+        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız yeşil seviyede.' : 'Üstün başarı seviyesi! Kredi durumunuz yeşil.';
       } else if (gpa4 >= 3.5) {
-        card.className = 'rounded-3xl p-6 border-2 border-lime-200 bg-lime-500 text-slate-950 shadow-xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-lime-300 bg-lime-500 text-slate-950 transition-colors duration-200';
         badge.textContent = 'ÇOK İYİ';
-        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız çok iyi (Açık Yeşil).' : 'Çok iyi derece! Kredi durumunuz açık yeşil.';
+        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız açık yeşil seviyede.' : 'Çok iyi derece! Kredi durumunuz açık yeşil.';
       } else if (gpa4 >= 3.0) {
-        card.className = 'rounded-3xl p-6 border-2 border-yellow-200 bg-yellow-400 text-slate-950 shadow-xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-yellow-200 bg-yellow-400 text-slate-950 transition-colors duration-200';
         badge.textContent = 'İYİ';
-        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız iyi seviyede (Sarı).' : 'İyi seviye. Kredi durumunuz sarı.';
+        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız sarı seviyede.' : 'İyi seviye. Kredi durumunuz sarı.';
       } else if (gpa4 >= 2.5) {
-        card.className = 'rounded-3xl p-6 border-2 border-orange-200 bg-orange-500 text-white shadow-xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-orange-300 bg-orange-500 text-white transition-colors duration-200';
         badge.textContent = 'ORTA';
-        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız turuncu seviyede. Finallerde yükseltmelisiniz.' : 'Kredi durumunuz turuncu. Yüksek kredili derslere ağırlık verin.';
+        statusText.textContent = isVizeOnly ? 'Vize kredi ortalamanız turuncu seviyede.' : 'Kredi durumunuz turuncu.';
       } else if (gpa4 >= 2.0) {
-        card.className = 'rounded-3xl p-6 border-2 border-red-200 bg-red-400 text-slate-950 shadow-xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-red-300 bg-red-400 text-slate-950 transition-colors duration-200';
         badge.textContent = 'KRİTİK SINIR';
-        statusText.textContent = isVizeOnly ? 'Vize krediniz açık kırmızı! Finallere sıkı hazırlanmalısınız.' : 'Kredi durumunuz açık kırmızı! Büt sınırına çok yakınsınız.';
+        statusText.textContent = isVizeOnly ? 'Vize krediniz açık kırmızı seviyede!' : 'Kredi durumunuz açık kırmızı! Büt sınırına yakınsınız.';
       } else {
-        card.className = 'rounded-3xl p-6 border-2 border-red-400 bg-red-950 text-white shadow-2xl transition-all duration-300';
+        card.className = 'rounded-2xl p-5 border border-red-400 bg-red-950 text-white transition-colors duration-200';
         if (isVizeOnly) {
           badge.textContent = 'RİSKLİ VİZE';
-          statusText.textContent = 'Vize kredi ortalamanız 2.00 altında (Koyu Kırmızı)! Finallerde ciddi yükseliş gerekiyor.';
+          statusText.textContent = 'Vize kredi ortalamanız 2.00 altında (Koyu Kırmızı)!';
           if (isManualClick) {
             showToast(
-              'UYARI: VİZE KREDİSİ 2.00 ALTINDA!',
-              `Vize krediniz ${gpa4.toFixed(2)} olarak hesaplandı. Dönem sonunda büte kalmamak için finallerde özellikle yüksek kredili derslere ağırlık vermelisiniz.`
+              'UYARI: VİZE KREDİSİ 2.00 ALTINDA',
+              `Vize krediniz ${gpa4.toFixed(2)} olarak hesaplandı. Finallerde yüksek kredili derslere ağırlık vermelisiniz.`
             );
           }
         } else {
@@ -767,22 +758,21 @@
         }
       }
 
-      // Kredi yükseltmek için çalışılması gereken dersler
       courseAnalyses.sort((a, b) => b.lossImpact - a.lossImpact);
       const priorityDiv = document.getElementById('priority-courses');
       const topWeak = courseAnalyses.filter(x => x.avg < 85).slice(0, 4);
 
       if (topWeak.length === 0) {
-        priorityDiv.innerHTML = `<div class="text-xs text-emerald-300 bg-emerald-950/50 border border-emerald-500/40 p-3.5 rounded-xl font-semibold">Tüm girilen dersleriniz 85 ve üzeri! Harika gidiyorsunuz.</div>`;
+        priorityDiv.innerHTML = `<div class="text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-500/40 p-3 rounded-xl">Tüm girilen dersleriniz 85 ve üzeri.</div>`;
       } else {
         priorityDiv.innerHTML = topWeak.map((item, idx) => `
-          <div class="flex items-center justify-between bg-[#262b34] border border-slate-700 px-3.5 py-2.5 rounded-xl text-xs">
+          <div class="flex items-center justify-between bg-[#252932] border border-[#475061] px-3 py-2 rounded-xl text-xs">
             <div>
-              <span class="font-extrabold text-amber-400 mr-1.5">${idx + 1}.</span>
-              <span class="font-bold text-slate-100">${item.name}</span>
+              <span class="font-bold text-amber-400 mr-1">${idx + 1}.</span>
+              <span class="font-semibold text-slate-100">${item.name}</span>
               <span class="text-slate-400 ml-1">(${item.credit} Kr)</span>
             </div>
-            <span class="font-extrabold ${item.avg <= 50 ? 'text-red-400' : 'text-amber-300'}">${isVizeOnly ? 'Vize' : 'Ort'}: ${item.avg.toFixed(1)}</span>
+            <span class="font-bold ${item.avg <= 50 ? 'text-red-400' : 'text-amber-300'}">${isVizeOnly ? 'Vize' : 'Ort'}: ${item.avg.toFixed(1)}</span>
           </div>
         `).join('');
       }
@@ -790,3 +780,5 @@
   </script>
 </body>
 </html>
+
+```
