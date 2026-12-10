@@ -73,4 +73,550 @@
             <circle cx="100" cy="60" r="14" fill="#fef08a"/>
             <g stroke="#fef08a" stroke-width="2">
               <line x1="100" y1="36" x2="100" y2="43"/>
-              <line x1="1
+              <line x1="100" y1="77" x2="100" y2="84"/>
+              <line x1="76" y1="60" x2="83" y2="60"/>
+              <line x1="117" y1="60" x2="124" y2="60"/>
+              <line x1="83" y1="43" x2="88" y2="48"/>
+              <line x1="112" y1="72" x2="117" y2="77"/>
+              <line x1="117" y1="43" x2="112" y2="48"/>
+              <line x1="88" y1="72" x2="83" y2="77"/>
+            </g>
+            <!-- Ay Yıldız -->
+            <circle cx="98" cy="100" r="10" fill="#ffffff"/>
+            <circle cx="101" cy="100" r="8" fill="#5b1919"/>
+            <polygon points="110,100 105,102 106,97 103,94 108,94" fill="#ffffff"/>
+            <!-- Çapraz Kılıçlar ve Miğfer -->
+            <line x1="65" y1="150" x2="135" y2="115" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <line x1="135" y1="150" x2="65" y2="115" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84,135 C84,122 116,122 116,135 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+            <text x="100" y="168" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" letter-spacing="1">1834</text>
+            <text x="100" y="188" text-anchor="middle" fill="#facc15" font-size="11" font-weight="800" letter-spacing="0.5">MSÜ KARA HARP OKULU</text>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-100 tracking-tight">KARA HARP OKULU</h1>
+        <p class="text-sm text-amber-400 font-semibold mt-1">1. Sınıf Harbiyeli Kredi & Büt Hesaplama Sistemi</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Adınız</label>
+            <input type="text" id="first-name" required placeholder="Örn: Ahmet" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Soyadınız</label>
+            <input type="text" id="last-name" required placeholder="Örn: Yılmaz" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-medium" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Öğrenci Statüsü Seçiniz</label>
+          <div class="grid grid-cols-1 gap-3">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#262b34] border border-slate-600 cursor-pointer hover:border-amber-400 transition">
+              <input type="radio" name="student-type" value="TURK" checked class="w-4 h-4 accent-amber-400" />
+              <span class="text-sm font-bold text-slate-100">Türk Harbiyeli</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#262b34] border border-slate-600 cursor-pointer hover:border-amber-400 transition">
+              <input type="radio" name="student-type" value="MAP" class="w-4 h-4 accent-amber-400" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm font-bold text-slate-100">MAP (Misafir Askeri Personel)</span>
+                <span class="text-xs text-amber-300 font-medium">(KKTC'liler artık MAP değil 😄)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm tracking-wide shadow-lg transition cursor-pointer">
+          SİSTEME GİRİŞ YAP →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ANA UYGULAMA EKRANI -->
+  <div id="app-screen" class="hidden flex-1 flex flex-col">
+    <!-- ÜST BAR -->
+    <header class="bg-[#232730] border-b border-slate-700 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-12 shrink-0">
+            <svg viewBox="0 0 200 230" class="w-full h-full">
+              <path d="M20,15 H180 V125 C180,175 140,205 100,220 C60,205 20,175 20,125 Z" fill="#5b1919" stroke="#facc15" stroke-width="8"/>
+              <circle cx="100" cy="60" r="15" fill="#fef08a"/>
+              <circle cx="98" cy="100" r="11" fill="#ffffff"/>
+              <circle cx="101" cy="100" r="8.5" fill="#5b1919"/>
+              <line x1="65" y1="150" x2="135" y2="115" stroke="#facc15" stroke-width="5"/>
+              <line x1="135" y1="150" x2="65" y2="115" stroke="#facc15" stroke-width="5"/>
+              <text x="100" y="176" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900">1834</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-100 leading-tight">MSÜ KARA HARP OKULU</h1>
+            <p class="text-xs text-slate-400">1. Sınıf Kredi & Bütünleme Hesaplama Sistemi</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div id="display-name" class="text-sm font-bold text-slate-100"></div>
+            <div id="display-status" class="text-xs font-semibold text-amber-400"></div>
+          </div>
+          <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 transition cursor-pointer">
+            Çıkış / Düzenle
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- İÇERİK -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+      <!-- BÖLÜM SEÇİMİ -->
+      <div class="soft-card rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Okuduğunuz Bölüm</span>
+          <span class="text-sm font-semibold text-slate-200">Program seçimi yapınız (Şu an EA1 aktif)</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="program-tabs">
+          <button type="button" onclick="selectProgram('EA1')" data-prog="EA1" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-slate-950 shadow cursor-pointer">EA1</button>
+          <button type="button" onclick="selectProgram('EA2')" data-prog="EA2" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">EA2</button>
+          <button type="button" onclick="selectProgram('SAY1')" data-prog="SAY1" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">SAY1</button>
+          <button type="button" onclick="selectProgram('SAY2')" data-prog="SAY2" class="prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer">SAY2</button>
+        </div>
+      </div>
+
+      <!-- ANA GRID: SOL DERSLER, SAĞ SONUÇ PANELİ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- SOL TARAF: DERS LİSTESİ -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="courses-container" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="resetGrades()" class="px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-bold transition cursor-pointer">
+              Notları Temizle
+            </button>
+            <button type="button" onclick="calculateAll(true)" class="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold tracking-wide shadow-lg transition cursor-pointer">
+              GENEL KREDİYİ HESAPLA
+            </button>
+          </div>
+        </div>
+
+        <!-- SAĞ TARAF: GENEL KREDİ VE ÇALIŞILMASI GEREKEN DERSLER -->
+        <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+          <div id="gpa-card" class="rounded-3xl p-6 border-2 border-slate-600 bg-[#39404d] shadow-xl transition-all duration-300">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider opacity-85">Genel Ağırlıklı Kredi</span>
+              <span id="gpa-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-black/25">BEKLENİYOR</span>
+            </div>
+            <div class="flex items-baseline gap-2 my-3">
+              <span id="gpa-value" class="text-5xl font-black tracking-tight">--</span>
+              <span class="text-lg font-bold opacity-75">/ 4.00</span>
+            </div>
+            <p id="gpa-status-text" class="text-sm font-bold leading-snug">
+              Notlarınızı girip "Genel Krediyi Hesapla" butonuna basınız.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/15 flex justify-between text-xs font-semibold opacity-90">
+              <span>Toplam Kredi: <strong id="total-credits-text">0</strong></span>
+              <span>100'lük Ort: <strong id="avg-100-text">--</strong></span>
+            </div>
+          </div>
+
+          <!-- YÜKSELTİLMESİ GEREKEN DERSLER -->
+          <div class="soft-card rounded-3xl p-6 shadow-xl">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-400 mb-1">Krediyi Yükseltmek İçin</h3>
+            <p class="text-xs text-slate-300 mb-4">Öncelikli çalışmanız gereken dersler (Ağırlık ve not durumuna göre):</p>
+            <div id="priority-courses" class="space-y-2.5">
+              <div class="text-xs text-slate-400 bg-[#262b34] p-3.5 rounded-xl border border-slate-700">
+                Hesaplama yapıldığında öncelikli dersler burada listelenecektir.
+              </div>
+            </div>
+          </div>
+
+          <!-- RENK SKALASI BİLGİSİ -->
+          <div class="soft-card rounded-2xl p-4 text-xs space-y-1.5">
+            <div class="font-bold text-slate-200 mb-2">Kredi Durum Renk Skalası:</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-700 inline-block"></span><span>4.00 ve üstü: Yeşil</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-lime-500 inline-block"></span><span>3.50 - 3.99: Açık Yeşil</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span><span>3.00 - 3.49: Sarı</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span><span>2.50 - 2.99: Turuncu</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span><span>2.00 - 2.49: Açık Kırmızı</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-900 border border-red-400 inline-block"></span><span>2.00 altı: Koyu Kırmızı (Büte Kalma)</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PROGRAMS = {
+      EA1: [
+        { id: 'mat1', name: 'MATEMATİK-1', credit: 4, locked: true, isForeignLang: false },
+        { id: 'ydil', name: 'Yabancı Dil (İngilizce)', credit: 6, locked: true, isForeignLang: true },
+        { id: 'tdili1', name: 'Türk Dili 1', credit: 2, locked: true, isForeignLang: false },
+        { id: 'yonetim', name: 'Yönetim ve Organizasyon', credit: null, locked: false, options: [2, 3], isForeignLang: false },
+        { id: 'tarih', name: 'Tarih', credit: 2, locked: true, isForeignLang: false },
+        { id: 'savas', name: 'Savaş ve Ordu', credit: 2, locked: true, isForeignLang: false },
+        { id: 'psikoloji', name: 'Psikolojiye Giriş', credit: 2, locked: true, isForeignLang: false },
+        { id: 'bilgisayar', name: 'Bilgisayar', credit: 2, locked: true, isForeignLang: false }
+      ],
+      EA2: [],
+      SAY1: [],
+      SAY2: []
+    };
+
+    let state = {
+      firstName: '',
+      lastName: '',
+      studentType: 'TURK',
+      program: 'EA1',
+      grades: {}
+    };
+
+    let toastTimer = null;
+
+    function showToast(title, desc) {
+      const toast = document.getElementById('global-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      document.getElementById('global-toast').classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const fn = document.getElementById('first-name').value.trim();
+      const ln = document.getElementById('last-name').value.trim();
+      const stRadio = document.querySelector('input[name="student-type"]:checked');
+
+      if (!fn || !ln) {
+        showToast('Eksik Bilgi', 'Lütfen adınızı ve soyadınızı giriniz.');
+        return;
+      }
+
+      state.firstName = fn;
+      state.lastName = ln;
+      state.studentType = stRadio ? stRadio.value : 'TURK';
+
+      document.getElementById('display-name').textContent = fn + ' ' + ln;
+      document.getElementById('display-status').textContent =
+        state.studentType === 'MAP' ? 'MAP Harbiyeli' : 'Türk Harbiyeli';
+
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      initGradesForProgram(state.program);
+      renderCourses();
+    }
+
+    function logout() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      hideToast();
+    }
+
+    function selectProgram(prog) {
+      state.program = prog;
+      document.querySelectorAll('.prog-btn').forEach(btn => {
+        if (btn.dataset.prog === prog) {
+          btn.className = 'prog-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 text-slate-950 shadow cursor-pointer';
+        } else {
+          btn.className = 'prog-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-[#262b34] text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer';
+        }
+      });
+      initGradesForProgram(prog);
+      renderCourses();
+      resetSummaryCard();
+    }
+
+    function initGradesForProgram(prog) {
+      const list = PROGRAMS[prog] || [];
+      list.forEach(c => {
+        if (!state.grades[c.id]) {
+          state.grades[c.id] = {
+            vize: '',
+            final: '',
+            mapHw: '',
+            selectedCredit: c.locked ? c.credit : ''
+          };
+        }
+      });
+    }
+
+    function renderCourses() {
+      const container = document.getElementById('courses-container');
+      const list = PROGRAMS[state.program] || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="soft-card rounded-2xl p-8 text-center">
+            <h3 class="text-lg font-extrabold text-amber-400 mb-2">${state.program} Programı Dersleri Henüz Eklenmedi</h3>
+            <p class="text-sm text-slate-300">Şu an yalnızca <strong>EA1</strong> programı aktiftir. Yukarıdan EA1 sekmesini seçerek hesaplama yapabilirsiniz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isMap = state.studentType === 'MAP';
+
+      container.innerHTML = list.map(course => {
+        const g = state.grades[course.id];
+        const showMapInput = isMap && !course.isForeignLang;
+
+        const creditHtml = course.locked
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-lg bg-[#262b34] border border-slate-600 text-xs font-extrabold text-amber-400">Kredi: ${course.credit} (Sabit)</span>`
+          : `<div class="flex items-center gap-2">
+               <span class="text-xs font-bold text-amber-300">Kredi Seçiniz (Zorunlu):</span>
+               <select onchange="updateCredit('${course.id}', this.value)" id="credit-${course.id}" class="soft-input rounded-lg px-3 py-1.5 text-xs font-extrabold text-amber-400 cursor-pointer">
+                 <option value="">-- Seçiniz --</option>
+                 <option value="2" ${g.selectedCredit == 2 ? 'selected' : ''}>2 Kredi</option>
+                 <option value="3" ${g.selectedCredit == 3 ? 'selected' : ''}>3 Kredi</option>
+               </select>
+             </div>`;
+
+        return `
+          <div class="soft-card rounded-2xl p-5 shadow-md" id="card-${course.id}">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-600/80">
+              <h3 class="text-base font-extrabold text-slate-100">${course.name}</h3>
+              ${creditHtml}
+            </div>
+
+            <div class="grid grid-cols-1 ${showMapInput ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Vize Notu (%40)</label>
+                <input type="number" min="0" max="100" step="0.01" placeholder="0 - 100"
+                  value="${g.vize}"
+                  oninput="updateGrade('${course.id}', 'vize', this.value)"
+                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Final Notu (%60)</label>
+                <input type="number" min="0" max="100" step="0.01" placeholder="0 - 100"
+                  value="${g.final}"
+                  oninput="updateGrade('${course.id}', 'final', this.value)"
+                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              </div>
+
+              ${showMapInput ? `
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1">MAP Ödevi (+Final)</label>
+                <input type="number" min="0" max="100" step="0.01" placeholder="0"
+                  value="${g.mapHw}"
+                  oninput="updateGrade('${course.id}', 'mapHw', this.value)"
+                  class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold border-amber-500/50" />
+              </div>` : ''}
+            </div>
+
+            <div id="result-${course.id}" class="mt-4 pt-3 border-t border-slate-600/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-400">Not girildiğinde ders ortalaması ve büt durumu burada görünür.</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCredit(courseId, val) {
+      state.grades[courseId].selectedCredit = val ? Number(val) : '';
+      calculateAll(false);
+    }
+
+    function updateGrade(courseId, field, val) {
+      state.grades[courseId][field] = val;
+      calculateAll(false);
+    }
+
+    function resetGrades() {
+      const list = PROGRAMS[state.program] || [];
+      list.forEach(c => {
+        state.grades[c.id] = {
+          vize: '',
+          final: '',
+          mapHw: '',
+          selectedCredit: c.locked ? c.credit : ''
+        };
+      });
+      renderCourses();
+      resetSummaryCard();
+      hideToast();
+    }
+
+    function resetSummaryCard() {
+      const card = document.getElementById('gpa-card');
+      card.className = 'rounded-3xl p-6 border-2 border-slate-600 bg-[#39404d] text-slate-100 shadow-xl transition-all duration-300';
+      document.getElementById('gpa-value').textContent = '--';
+      document.getElementById('gpa-badge').textContent = 'BEKLENİYOR';
+      document.getElementById('gpa-status-text').textContent = 'Notlarınızı girip "Genel Krediyi Hesapla" butonuna basınız.';
+      document.getElementById('total-credits-text').textContent = '0';
+      document.getElementById('avg-100-text').textContent = '--';
+      document.getElementById('priority-courses').innerHTML = `
+        <div class="text-xs text-slate-400 bg-[#262b34] p-3.5 rounded-xl border border-slate-700">
+          Hesaplama yapıldığında öncelikli dersler burada listelenecektir.
+        </div>`;
+    }
+
+    function calculateAll(isManualClick) {
+      const list = PROGRAMS[state.program] || [];
+      if (list.length === 0) return;
+
+      // Kredi seçimi zorunluluğu kontrolü
+      for (const c of list) {
+        if (!c.locked) {
+          const sel = state.grades[c.id].selectedCredit;
+          if (!sel || (sel !== 2 && sel !== 3)) {
+            if (isManualClick) {
+              showToast(
+                'Kredi Seçimi Eksik!',
+                `"${c.name}" dersi için lütfen 2 veya 3 kredi seçimi yapınız. Seçim yapılmadan hesaplama yapılamaz.`
+              );
+              const el = document.getElementById(`credit-${c.id}`);
+              if (el) el.focus();
+            }
+            return;
+          }
+        }
+      }
+
+      const isMap = state.studentType === 'MAP';
+      let totalWeightedScore = 0;
+      let totalCredits = 0;
+      let enteredCount = 0;
+      let courseAnalyses = [];
+
+      list.forEach(c => {
+        const g = state.grades[c.id];
+        const credit = c.locked ? c.credit : Number(g.selectedCredit);
+        const resDiv = document.getElementById(`result-${c.id}`);
+
+        const hasVize = g.vize !== '' && !isNaN(Number(g.vize));
+        const hasFinal = g.final !== '' && !isNaN(Number(g.final));
+
+        if (!hasVize && !hasFinal) {
+          resDiv.innerHTML = `<span class="text-slate-400">Vize ve final notu bekleniyor.</span>`;
+          return;
+        }
+
+        const vize = hasVize ? Math.min(100, Math.max(0, Number(g.vize))) : 0;
+        const rawFinal = hasFinal ? Math.min(100, Math.max(0, Number(g.final))) : 0;
+        const mapBonus = (isMap && !c.isForeignLang && g.mapHw !== '' && !isNaN(Number(g.mapHw)))
+          ? Math.max(0, Number(g.mapHw))
+          : 0;
+
+        const effectiveFinal = Math.min(100, rawFinal + mapBonus);
+        const avg = (vize * 0.40) + (effectiveFinal * 0.60);
+
+        totalWeightedScore += avg * credit;
+        totalCredits += credit;
+        enteredCount++;
+
+        // Bütünleme hesaplama: (vize * 0.4) + (but * 0.6) = hedef
+        // Geçmek için (60 üstü -> 60.01 veya 60 kabul):
+        const reqFor60 = Math.max(0, ((60 - (vize * 0.40)) / 0.60) - mapBonus);
+        const reqFor50 = Math.max(0, ((50.01 - (vize * 0.40)) / 0.60) - mapBonus);
+
+        let statusBadge = '';
+        let butInfo = '';
+
+        if (avg > 60) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-md bg-emerald-600/30 border border-emerald-400 text-emerald-300 font-extrabold">DERSTEN GEÇTİ (${avg.toFixed(2)})</span>`;
+          butInfo = `<span class="text-emerald-300 font-semibold">Büte gerek yok</span>`;
+        } else if (avg > 50 && avg <= 60) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-md bg-amber-500/30 border border-amber-400 text-amber-200 font-extrabold">ŞARTLI GEÇTİ (${avg.toFixed(2)})</span>`;
+          butInfo = `<span class="text-slate-200">Kesin geçiş (60+) için Büt: <strong class="text-amber-300">${reqFor60 > 100 ? 'Mümkün değil' : reqFor60.toFixed(1)}</strong></span>`;
+        } else {
+          statusBadge = `<span class="px-3 py-1 rounded-md bg-red-600 text-white font-black tracking-wider shadow animate-pulse">KALDI! (${avg.toFixed(2)})</span>`;
+          const s50Text = reqFor50 > 100 ? '100 üzeri' : reqFor50.toFixed(1);
+          const s60Text = reqFor60 > 100 ? '100 üzeri' : reqFor60.toFixed(1);
+          butInfo = `<span class="text-red-300 font-bold">Büt Hedefi → Şartlı: <strong>${s50Text}</strong> | Geçer: <strong>${s60Text}</strong></span>`;
+        }
+
+        resDiv.innerHTML = `
+          <div class="flex items-center gap-2">${statusBadge}</div>
+          <div>${butInfo}</div>
+        `;
+
+        courseAnalyses.push({
+          name: c.name,
+          credit: credit,
+          avg: avg,
+          lossImpact: (100 - avg) * credit
+        });
+      });
+
+      if (enteredCount === 0) {
+        if (isManualClick) {
+          showToast('Not Girilmedi', 'Lütfen en az bir dersin notunu giriniz.');
+        }
+        return;
+      }
+
+      const avg100 = totalWeightedScore / totalCredits;
+      const gpa4 = (avg100 / 25);
+
+      const card = document.getElementById('gpa-card');
+      const badge = document.getElementById('gpa-badge');
+      const statusText = document.getElementById('gpa-status-text');
+
+      document.getElementById('gpa-value').textContent = gpa4.toFixed(2);
+      document.getElementById('total-credits-text').textContent = totalCredits;
+      document.getElementById('avg-100-text').textContent = avg100.toFixed(2);
+
+      // Renk Skalası
+      if (gpa4 >= 4.0) {
+        card.className = 'rounded-3xl p-6 border-2 border-green-300 bg-green-700 text-white shadow-xl transition-all duration-300';
+        badge.textContent = 'MÜKEMMEL';
+        statusText.textContent = 'Üstün başarı seviyesi! Kredi durumunuz yeşil.';
+      } else if (gpa4 >= 3.5) {
+        card.className = 'rounded-3xl p-6 border-2 border-lime-200 bg-lime-500 text-slate-950 shadow-xl transition-all duration-300';
+        badge.textContent = 'ÇOK İYİ';
+        statusText.textContent = 'Çok iyi derece! Kredi durumunuz açık yeşil.';
+      } else if (gpa4 >= 3.0) {
+        card.className = 'rounded-3xl p-6 border-2 border-yellow-200 bg-yellow-400 text-slate-950 shadow-xl transition-all duration-300';
+        badge.textContent = 'İYİ';
+        statusText.textContent = 'İyi seviye. Kredi durumunuz sarı.';
+      } else if (gpa4 >= 2.5) {
+        card.className = 'rounded-3xl p-6 border-2 border-orange-200 bg-orange-500 text-white shadow-xl transition-all duration-300';
+        badge.textContent = 'ORTA';
+        statusText.textContent = 'Kredi durumunuz turuncu. Yüksek kredili derslere ağırlık verin.';
+      } else if (gpa4 >= 2.0) {
+        card.className = 'rounded-3xl p-6 border-2 border-red-200 bg-red-400 text-slate-950 shadow-xl transition-all duration-300';
+        badge.textContent = 'KRİTİK SINIR';
+        statusText.textContent = 'Kredi durumunuz açık kırmızı! Büt sınırına çok yakınsınız.';
+      } else {
+        card.className = 'rounded-3xl p-6 border-2 border-red-400 bg-red-950 text-white shadow-2xl transition-all duration-300';
+        badge.textContent = 'BÜTE KALDINIZ!';
+        statusText.textContent = 'Genel krediniz 2.00 altında kaldığı için BÜTE KALDINIZ!';
+        if (isManualClick) {
+          showToast(
+            'DİKKAT: BÜTE KALDINIZ!',
+            `Genel krediniz ${gpa4.toFixed(2)} olarak hesaplandı (2.00'ın altında). Kredinizi yükseltmek için düşük ortalamalı derslerin bütünlemesine girmelisiniz.`
+          );
+        }
+      }
+
+      // Kredi yükseltmek için çalışılması gereken dersler
+      courseAnalyses.sort((a, b) => b.lossImpact - a.lossImpact);
+      const priorityDiv = document.getElementById('priority-courses');
+      const topWeak = courseAnalyses.filter(x => x.avg < 85).slice(0, 4);
+
+      if (topWeak.length === 0) {
+        priorityDiv.innerHTML = `<div class="text-xs text-emerald-300 bg-emerald-950/50 border border-emerald-500/40 p-3.5 rounded-xl font-semibold">Tüm girilen dersleriniz 85 ve üzeri! Harika gidiyorsunuz.</div>`;
+      } else {
+        priorityDiv.innerHTML = topWeak.map((item, idx) => `
+          <div class="flex items-center justify-between bg-[#262b34] border border-slate-700 px-3.5 py-2.5 rounded-xl text-xs">
+            <div>
+              <span class="font-extrabold text-amber-400 mr-1.5">${idx + 1}.</span>
+              <span class="font-bold text-slate-100">${item.name}</span>
+              <span class="text-slate-400 ml-1">(${item.credit} Kr)</span>
+            </div>
+            <span class="font-extrabold ${item.avg <= 50 ? 'text-red-400' : 'text-amber-300'}">Ort: ${item.avg.toFixed(1)}</span>
+          </div>
+        `).join('');
+      }
+    }
+  </script>
+</body>
+</html>
